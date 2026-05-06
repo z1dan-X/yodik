@@ -1,0 +1,427 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Контакты
+{% endblock title %}
+
+
+{% load static %}
+{% block extra_css %}
+<style>
+    html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  background-image: url("{% static 'img/element_1.jpg' %}");
+  background-size: cover;        /* чтобы растягивалась красиво /
+  background-position: center;   / по центру /
+  background-repeat: no-repeat;
+
+  background-attachment: fixed;  / 🔥 ВОТ ЭТО ГЛАВНОЕ */
+}
+    .page-body { padding-top: 64px; }
+
+    .contacts-section {
+      padding: 60px 0 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    /* Заголовок */
+    .contacts-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+    }
+
+    /* Адрес */
+    .block-label {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .block-text {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    .address-block {
+      margin-bottom: 32px;
+    }
+
+    /* Фото здания */
+    .building-img {
+      width: 100%;
+      max-width: 420px;       /* было 380px */
+      border-radius: 6px;
+      object-fit: cover;
+      height: 280px;
+    }
+
+    /* Правая колонка */
+    .main-phone {
+      font-size: 42px;
+      font-weight: 700;
+      color: #3a8a3a;
+      margin-bottom: 15px;
+      margin-left: 50px;
+      line-height: 1.1;
+    }
+
+    .main-email {
+      font-size: 30px;
+      color: #3a8a3a;
+      margin-bottom: 50px;
+      margin-left: 50px;
+      display: block;
+      text-decoration: none;
+    }
+    .main-email:hover { color: #2e6e2e; }
+
+    .dept-block {
+      margin-bottom: 100px;
+      margin-left: 50px;
+    }
+
+    .dept-phone {
+      font-size: 18px;
+      font-weight: 700;
+      color: #3a8a3a;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .dept-phone:hover { color: #2e6e2e; }
+
+    .dept-email {
+      font-size: 16px;
+      color: #555;
+      display: block;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+
+    .dept-note {
+      font-size: 14px;
+      color: #888;
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    /* Wave decoration */
+    .wave-bottom {
+      width: 100%;
+      display: block;
+      margin-top: 40px;
+    }
+
+
+      /* ── MAP SECTION ── */
+    .map-section {
+      position: relative;
+      width: 100%;
+      height: 620px;        /* высота всего блока */
+      overflow: hidden;
+    }
+
+    .map-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* ── ФОРМА ПОВЕРХ КАРТЫ ── */
+    .form-card {
+      position: absolute;
+      top: 50%;
+      left: 6%;
+      transform: translateY(-50%);
+      z-index: 1;
+      background: #3a8a3a;
+      color: #fff;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+
+      /* Срезанный угол сверху справа */
+      clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+    }
+
+    .form-title {
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-control-custom {
+      width: 100%;
+      background: #fff;
+      border: none;
+      border-radius: 2px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #333;
+      outline: none;
+      margin-bottom: 16px;
+    }
+    .form-control-custom::placeholder { color: #aaa; }
+    .form-control-custom:focus { box-shadow: 0 0 0 2px rgba(255,255,255,0.5); }
+
+    /* Select */
+    .form-select-custom {
+      width: 100%;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;
+      border: none;
+      border-radius: 2px;
+      padding: 11px 36px 11px 14px;
+      font-size: 14px;
+      color: #333;
+      appearance: none;
+      outline: none;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    /* Checkbox */
+    .form-check-custom {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .form-check-custom input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: #fff;
+      cursor: pointer;
+    }
+    .form-check-custom label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    /* Кнопка */
+    .btn-submit {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 2px;
+      padding: 12px 32px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-submit:hover {
+      background: #fff;
+      color: #3a8a3a;
+    }
+
+    /* Mobile ≤ 460px */
+    @media (max-width: 460px) {
+      .contacts-section { padding: 30px 0 0 0; }
+
+      .contacts-title { font-size: 17px; margin-bottom: 20px; }
+
+      .main-phone { font-size: 22px; }
+      .main-email { font-size: 18px; margin-bottom: 24px; }
+
+      .building-img { height: 160px; max-width: 100%; }
+
+      .right-col { margin-top: 24px; }
+
+
+      .map-section {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Карта сверху */
+      .map-iframe,
+      .map-bg-img {
+        position: relative;
+        height: 220px;
+        width: 100%;
+        inset: auto;
+      }
+
+      /* Форма снизу */
+      .form-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        max-width: 100%;
+        clip-path: none;
+        border-radius: 0;
+      }
+
+      .form-title { font-size: 20px; }
+    }
+
+</style>
+{% endblock extra_css %}
+
+
+{% block content %}
+<div class="page-body">
+
+    <div class="contacts-section">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Левая колонка -->
+                <div class="col-12 col-md-5">
+                    <div class="contacts-title">Контактная информация</div>
+
+                    <div class="address-block">
+                        <div class="block-label">Адрес</div>
+                        <p class="block-text">
+                            Гремячинск Пермский край<br>
+                            618270 РФ, г. Гремячинск, ул.<br>
+                            Коммунистическая, д.1
+                        </p>
+                    </div>
+
+                    <img src="{% static 'img/zdanie_contacts_page.jpg' %}" alt="Здание" class="building-img">
+                </div>
+
+                <!-- Правая колонка -->
+                <div class="col-12 col-md-7 right-col">
+
+                    <div class="main-phone">+998 (93) 391-11-71 </div>
+                    <a href="mailto:info@grdok.ru" class="main-email">info@grdok.ru</a>
+
+                    <!-- Отдел Стрича -->
+                    <div class="dept-block">
+                        <div class="block-label">Отдел стрича</div>
+                        <a href="tel:+998903475499" class="dept-phone">+998 (90) 347-54-99</a>
+
+                        <hr>
+
+                        <div class="block-label mt-2">Отдел флексо коробок</div>
+                        <a href="tel:+998881117788" class="dept-phone">+998 (88) 111-77-88</a>
+
+                        <hr>
+
+                        <div class="block-label mt-2">Отдел офсетных коробок</div>
+                        <a href="tel:+998977030540" class="dept-phone">+998 (97) 703-05-40</a>
+
+                        <hr>
+
+                        <div class="block-label mt-2">Отдел бумаги</div>
+                        <a href="tel:+998901122828" class="dept-phone">+998 (90) 112-28-28</a>
+
+                        <hr>
+
+                        <div class="block-label mt-2">Отдел гигиенной бумаги</div>
+                        <a href="tel:+998977056181 " class="dept-phone">+998 (97) 705-61-81</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ── СЕКЦИЯ С КАРТОЙ И ФОРМОЙ ── -->
+    <div class="map-section">
+
+        <!-- КАРТА — замени на iframe или img -->
+        <img class="map-bg-img"
+             src="{% static 'img/karta_contacts_page.png' %}"
+             alt="Карта">
+
+        <!-- ФОРМА -->
+        <div class="form-card">
+            <div class="form-title">Свяжитесь с нашим специалистом</div>
+
+            <form action="{% url 'main:contacts' %}" method="POST">
+                {% csrf_token %}
+
+
+                <label class="form-label">Контактное лицо</label>
+                <input type="text" name="full_name" class="form-control-custom" placeholder="Ф.И.О.">
+
+                <div style="display:flex;gap:12px;">
+                    <div style="flex:1;">
+                        <label class="form-label">Телефон</label>
+                        <label>
+                            <input type="tel" name="phone_number" class="form-control-custom"
+                                   placeholder="+998 (00) 000-00-00">
+                        </label>
+                    </div>
+                    <div style="flex:1;">
+                        <label class="form-label">Email</label>
+                        <label>
+                            <input type="email" name="email" class="form-control-custom" placeholder="info@mail.ru">
+                        </label>
+                    </div>
+                </div>
+
+                <label class="form-label">Причина обращения</label>
+                <select name="reason" id="reasonSelect" class="form-select-custom" onchange="toggleMessage()">
+                    <option value="" disabled selected>Выберите из списка</option>
+                    <option value="purchase">Закупки</option>
+                    <option value="sales">Продажи</option>
+                    <option value="other">Другое</option>
+                </select>
+
+                <div id="messageBlock" style="display:none;">
+                    <label class="form-label">Сообщение</label>
+                    <textarea name="message" class="form-control-custom" rows="3"
+                              placeholder="Опишите ваш вопрос..."></textarea>
+                </div>
+
+                <div class="form-check-custom">
+                    <input type="checkbox" id="privacy" name="agreed" required>
+                    <label for="privacy">
+                        Нажимая кнопку я соглашаюсь с политикой конфиденциальности
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Связаться с нами</button>
+            </form>
+        </div>
+
+    </div> <!-- конец map-section -->
+</div>
+{% endblock content %}
+
+
+{% block extra_js %}
+<script>
+    function toggleMessage() {
+  const val = document.getElementById('reasonSelect').value;
+  const block = document.getElementById('messageBlock');
+  block.style.display = val ? 'block' : 'none';
+}
+
+</script>
+{% endblock extra_js %}

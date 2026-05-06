@@ -1,0 +1,820 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+{% block extra_css %}
+<style>
+    *, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image: url("{% static 'img/element_1.jpg' %}");
+  background-repeat: repeat-y;
+  background-size: 100% 820px;
+}
+
+:root {
+  --green:      #2d8c2d;
+  --green-dark: #1a6b1a;
+  --text:       #111;
+  --text-mid:   #444;
+  --text-dim:   #777;
+  --bg:         #f7f7f2;
+  --white:      #ffffff;
+  --border:     #e8e8e0;
+  --font:       'Montserrat', sans-serif;
+}
+
+.sec { padding: 72px 0; position: relative; }
+.sec-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.sec-title {
+  font-size: 24px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text); margin: 0 0 40px;
+}
+
+/* ══ 1. ОСНОВНАЯ ДЕЯТЕЛЬНОСТЬ — СЛАЙДЕР (из index.html) ══ */
+.activity-sec {
+  background: #fff; overflow: hidden;
+  position: relative; padding: 64px 0 100px;
+}
+.activity-sec .sec-title { text-align: center; }
+
+/* Большой дисплей */
+.activity-display {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  min-height: 360px; margin-bottom: 12px;
+}
+.display-image { position: relative; overflow: hidden; }
+.display-image img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: opacity .3s;
+}
+.display-tag {
+  position: absolute; top: 18px; left: 18px;
+  background: var(--green); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 4px;
+}
+.display-info {
+  background: #fff; padding: 40px 36px;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  transition: opacity .3s;
+}
+.display-info-tag  { font-size: 11px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .12em; }
+.display-info-title { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.3; margin: 0; }
+.display-info-text  { font-size: 14px; color: var(--text-mid); line-height: 1.75; margin: 0; }
+
+/* Thumbnail-стрип */
+.thumb-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 8px; }
+.thumb-item {
+  position: relative; cursor: pointer; border-radius: 8px; overflow: hidden;
+  aspect-ratio: 16/10; border: 3px solid transparent;
+  transition: border-color .25s, transform .2s;
+}
+.thumb-item:hover { transform: translateY(-3px); }
+.thumb-item.active { border-color: var(--green); }
+.thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .25s; }
+.thumb-item:not(.active) img { filter: brightness(.7); }
+.thumb-item.active img       { filter: brightness(1); }
+.thumb-item.active::after {
+  content: ''; position: absolute; bottom: 7px; left: 50%;
+  transform: translateX(-50%); width: 8px; height: 8px;
+  background: var(--green); border-radius: 50%; border: 2px solid #fff;
+}
+
+.activity-wave { position: absolute; bottom: 0; left: 0; width: 100%; pointer-events: none; z-index: 0; line-height: 0; }
+.activity-wave svg { display: block; width: 100%; }
+
+/* Цифры */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: box-shadow .2s, transform .2s;
+}
+.stat-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,.08);
+  transform: translateY(-3px);
+}
+.stat-number {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ══ 2. КАРУСЕЛЬ СОТРУДНИКОВ ══ */
+.team-sec { background: var(--bg); padding: 72px 0; overflow: hidden; }
+.team-sec .sec-title { max-width: 1200px; margin: 0 auto 48px; padding: 0 24px; }
+
+.carousel-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 30px 0 50px;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: center;
+  position: relative;
+  left: 0;
+  transition: left .5s cubic-bezier(.4,0,.2,1);
+  white-space: nowrap;
+}
+
+.c-card {
+  display: inline-block;
+  vertical-align: middle;
+  white-space: normal;
+  width: 280px;
+  aspect-ratio: 3/4;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0 12px;
+  transition:
+    width .5s cubic-bezier(.4,0,.2,1),
+    box-shadow .5s,
+    opacity .5s,
+    filter .5s;
+  opacity: 0.6;
+  filter: brightness(0.75);
+  box-shadow: none;
+}
+.c-card.is-active {
+  width: 360px;
+  opacity: 1;
+  filter: brightness(1);
+  box-shadow: 0 28px 64px rgba(0,0,0,.25);
+  z-index: 3;
+}
+.c-card.is-side {
+  opacity: 0.78;
+  filter: brightness(0.85);
+  z-index: 2;
+}
+.c-bg {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: absolute; top: 0; left: 0;
+}
+.c-card img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  display: block; position: relative; z-index: 1;
+}
+.c-avatar {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: rgba(255,255,255,.13);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.45); font-size: 40px;
+  position: relative; z-index: 1;
+}
+.c-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 20px 24px;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(0,0,0,.72) 0%, transparent 100%);
+  transition: background .4s;
+  text-align: center;
+}
+.c-card.is-active .c-info { background: var(--green); }
+.c-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.c-role { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.88); }
+
+.carousel-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+}
+.c-dots { display: flex; gap: 8px; }
+.c-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ccc; border: none; padding: 0; cursor: pointer;
+  transition: background .25s, transform .25s;
+}
+.c-dot.on { background: var(--green); transform: scale(1.25); }
+.c-arrows { display: flex; gap: 8px; }
+.c-arr {
+  width: 46px; height: 46px; border-radius: 8px;
+  border: 2px solid var(--border); background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; color: var(--text-mid);
+  transition: border-color .2s, background .2s, color .2s;
+}
+.c-arr:hover { border-color: var(--green); background: var(--green); color: #fff; }
+
+/* ══ 3. ПРЕИМУЩЕСТВА ══ */
+.adv-sec { background: #fff; }
+.adv-sec .sec-title { text-align: center; }
+.adv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.adv-card {
+  background: var(--bg); border-radius: 12px; padding: 28px 24px;
+  border: 1px solid var(--border); transition: box-shadow .25s, transform .2s;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.adv-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.07); transform: translateY(-4px); }
+.adv-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.adv-icon.green { background: rgba(45,140,45,.1);  color: var(--green); }
+.adv-icon.blue  { background: rgba(41,98,255,.1);   color: #2962ff; }
+.adv-icon.org   { background: rgba(255,109,0,.1);   color: #ff6d00; }
+.adv-icon.teal  { background: rgba(0,150,136,.1);   color: #009688; }
+.adv-icon.red   { background: rgba(229,57,53,.1);   color: #e53935; }
+.adv-icon.pur   { background: rgba(123,31,162,.1);  color: #7b1fa2; }
+.adv-card-title { font-size: 13px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+.adv-card-text  { font-size: 12.5px; color: var(--text-mid); line-height: 1.7; margin: 0; }
+
+/* ══ 4. ПАРТНЁРЫ ══ */
+.partners-sec { background: var(--bg); }
+.partners-sec .sec-title { text-align: center; }
+.partners-slider-wrap {
+  overflow: hidden;
+  border-top: 1px solid #e8eaf0;
+  border-bottom: 1px solid #e8eaf0;
+  background: #fff;
+}
+.partners-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: partnersScroll 30s linear infinite;
+}
+.partners-track:hover { animation-play-state: paused; }
+.p-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  height: 72px;
+  border-right: 1px solid #e8eaf0;
+  padding: 0 24px;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.p-item:hover { background: #f0f6ff; }
+@keyframes partnersScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.p-gpay { font-weight: 800; font-size: 15px; letter-spacing: -.5px; }
+.p-gpay span:first-child { color: #4285F4; }
+.p-gpay span:last-child  { color: #34A853; }
+.p-samsung   { font-size: 11px; font-weight: 700; color: #1428A0; }
+.p-klarna    { font-size: 15px; font-weight: 800; color: #FFB3C7; background: #17120E; padding: 4px 10px; border-radius: 4px; }
+.p-shoppay   { font-size: 12px; font-weight: 800; color: #5A31F4; }
+.p-applepay  { font-size: 13px; font-weight: 700; color: #000; }
+.p-western   { font-size: 10px; font-weight: 700; color: #FFCC00; background: #1C1C1C; padding: 4px 8px; border-radius: 3px; line-height: 1.2; text-align: center; }
+.p-mc        { display: flex; align-items: center; }
+.p-mc-r      { width: 22px; height: 22px; background: #EB001B; border-radius: 50%; margin-right: -8px; }
+.p-mc-y-1    { width: 22px; height: 22px; background: #F79E1B; border-radius: 50%; opacity: .9; }
+.p-mc-y-2    { width: 22px; height: 22px; background: #458FB1; border-radius: 50%; opacity: .9; }
+.p-skrill    { font-size: 14px; font-weight: 800; color: #862165; }
+.p-amazon    { font-size: 11px; font-weight: 700; color: #232F3E; }
+.p-amazon span { color: #FF9900; }
+.p-stripe    { font-size: 16px; font-weight: 800; color: #635BFF; letter-spacing: -.5px; }
+.p-payoneer  { font-size: 12px; font-weight: 700; color: #FF4800; }
+.p-visa-mc   { display: flex; gap: 4px; align-items: center; }
+.p-cashapp   { font-size: 12px; font-weight: 700; color: #00D632; }
+.p-bitcoin   { font-size: 12px; font-weight: 800; color: #F7931A; }
+.p-visa2     { font-size: 16px; font-weight: 900; color: #1A1F71; font-style: italic; }
+.p-moneygram { font-size: 11px; font-weight: 700; color: #D0021B; }
+.p-paypal    { font-size: 13px; font-weight: 800; }
+.p-paypal span:first-child { color: #003087; }
+.p-paypal span:last-child  { color: #009CDE; }
+.p-square    { font-size: 12px; font-weight: 700; color: #fff; background: #000; padding: 4px 10px; border-radius: 4px; }
+.p-ethereum  { font-size: 12px; font-weight: 700; color: #627EEA; }
+
+/* ══ Telegram ══ */
+.telegram-float {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 52px; height: 52px; background: #229ED9; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,.45);
+  z-index: 998; text-decoration: none; transition: transform .2s;
+}
+.telegram-float:hover { transform: scale(1.1); }
+.telegram-float svg { width: 28px; height: 28px; fill: #fff; }
+
+/* ══ 5. ОТЗЫВЫ ══ */
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.review-card {
+  background: #fff; border-radius: 10px; padding: 28px 24px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px; transition: box-shadow .2s;
+}
+.review-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+.review-name  { font-size: 15px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+.review-stars { color: #f5a623; font-size: 22px; letter-spacing: 3px; line-height: 1; }
+.review-text  { font-size: 13.5px; color: var(--text-mid); line-height: 1.7; margin: 0; flex: 1; }
+
+/* ══ 6. ФОРМА ══ */
+.contact-sec {
+  position: relative; overflow: hidden;
+  background-image: url("{% static 'bg/background_form_1.jpg' %}");
+  background-size: cover; background-position: center;
+  min-height: 520px;
+}
+.contact-sec::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(0,0,0,0.30); z-index: 0;
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  align-items: center; position: relative; z-index: 1;
+  padding: 60px 0;
+}
+.contact-left { display: flex; flex-direction: column; gap: 20px; }
+.contact-left-title {
+  font-family: var(--font); font-size: 32px; font-weight: 800;
+  color: #fff; line-height: 1.2; margin: 0; text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+.contact-left-text {
+  font-size: 14px; color: rgba(255,255,255,.9); line-height: 1.7; margin: 0;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3); max-width: 340px;
+}
+.contact-badges { display: flex; gap: 14px; flex-wrap: wrap; }
+.contact-badge {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px; padding: 10px 14px;
+}
+.contact-badge-icon { font-size: 22px; line-height: 1; }
+.contact-badge-text { font-size: 11px; font-weight: 600; color: #fff; line-height: 1.35; font-family: var(--font); }
+.contact-phone-big {
+  font-family: var(--font); font-size: 26px; font-weight: 800;
+  color: #fff; text-decoration: none; margin-top: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3); transition: opacity .2s;
+}
+.contact-phone-big:hover { opacity: .85; color: #fff; }
+.contact-card {
+  background: #7e6d5b; border-radius: 16px; padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+}
+.contact-card-label {
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85);
+  font-family: var(--font); display: block; margin-bottom: 4px;
+}
+.contact-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 202%;
+}
+.contact-card input, .contact-card textarea {
+  width: 100%; padding: 12px 16px; border: none; border-radius: 8px;
+  background: #fff; color: #222;
+  font-family: var(--font); font-size: 14px; outline: none; transition: box-shadow .2s;
+}
+.contact-card input::placeholder, .contact-card textarea::placeholder { color: #aaa; }
+.contact-card input:focus, .contact-card textarea:focus { box-shadow: 0 0 0 3px rgba(255,255,255,0.6); }
+.contact-card textarea { resize: vertical; min-height: 96px; }
+.contact-card-check {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; color: rgba(255,255,255,.9);
+  font-family: var(--font); line-height: 1.5; cursor: pointer;
+}
+.contact-card-check input[type=checkbox] {
+  width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; accent-color: #fff;
+}
+.contact-card-submit {
+  background: transparent; color: #fff;
+  border: 2px solid #fff; border-radius: 8px; padding: 13px;
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background .25s, color .25s, opacity .25s; width: 100%;
+}
+.contact-card-submit:not(:disabled):hover { background: #fff; color: var(--green); }
+.contact-card-submit:disabled {
+  opacity: 0.45; cursor: not-allowed; background: transparent;
+  color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.4);
+}
+
+/* ════ TABLET ≤ 900px ════ */
+@media (max-width: 900px) {
+  /* Слайдер деятельности */
+  .activity-display { grid-template-columns: 1fr; }
+  .display-image    { aspect-ratio: 16/9; }
+  .display-info     { padding: 28px 24px; }
+
+  .stats-grid     { grid-template-columns: repeat(3, 1fr); }
+  .adv-grid       { grid-template-columns: repeat(2,1fr); }
+  .c-card         { width: 220px; }
+  .c-card.is-active { width: 280px; }
+  .reviews-grid   { grid-template-columns: repeat(2,1fr); }
+  .contact-grid   { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+  .contact-left-title { font-size: 26px; }
+  .team-sec .sec-title { font-size: 20px; }
+}
+
+/* ════ MOBILE ≤ 460px ════ */
+@media (max-width: 460px) {
+  .sec       { padding: 48px 0; }
+  .sec-title { font-size: 18px; margin-bottom: 24px; }
+  .sec-inner { padding: 0 14px; }
+
+  /* Слайдер деятельности */
+  .activity-sec   { padding: 48px 0 80px; }
+  .thumb-strip    { gap: 6px; }
+  .display-info   { padding: 20px 16px; }
+  .display-info-title { font-size: 16px; }
+  .display-info-text  { font-size: 13px; }
+
+  .stats-grid   { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; }
+  .stat-number  { font-size: 17px; }
+  .stat-label   { font-size: 11px; }
+
+  .c-card         { width: 160px; margin: 0 8px; }
+  .c-card.is-active { width: 220px; }
+  .c-name { font-size: 12px; }
+  .c-role { font-size: 10px; }
+  .carousel-nav { padding: 0 14px; }
+  .c-arr        { width: 38px; height: 38px; font-size: 14px; }
+
+  .adv-grid   { grid-template-columns: 1fr; }
+  .adv-card   { padding: 20px 16px; }
+
+  .reviews-grid     { grid-template-columns: 1fr; }
+  .review-card      { padding: 20px 16px; }
+
+  .contact-left-title { font-size: 20px; }
+  .contact-left-text  { font-size: 13px; }
+  .contact-badges     { flex-direction: column; gap: 10px; }
+  .contact-badge      { padding: 8px 12px; }
+  .contact-phone-big  { font-size: 20px; }
+  .contact-card       { padding: 24px 18px; }
+  .contact-card-row   { grid-template-columns: 1fr; width: 100%; }
+
+  .telegram-float     { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+  .telegram-float svg { width: 24px; height: 24px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+{% include 'components/_navbar_foto.html' %}
+
+<div class="page-body">
+
+    <!-- ══ 1. ОСНОВНАЯ ДЕЯТЕЛЬНОСТЬ — СЛАЙДЕР ══ -->
+    <section class="sec activity-sec" id="activity">
+        <div class="sec-inner">
+            <h2 class="sec-title">Основная деятельность</h2>
+
+            <!-- Большой дисплей -->
+            <div class="activity-display">
+                <div class="display-image">
+                    <img id="displayImg" src="{% static 'img/stanok_foto.png' %}" alt="">
+                    <span class="display-tag">Ravshan Yodik Production</span>
+                </div>
+                <div class="display-info">
+                    <div class="display-info-tag" id="displayTag">Ravshan Yodik Production</div>
+                    <h3 class="display-info-title" id="displayTitle">{{ activity.description|truncatewords:8 }}</h3>
+                    <p class="display-info-text" id="displayText">{{ activity.description }}</p>
+                </div>
+            </div>
+
+            <!-- Thumbnail-стрип -->
+            <div class="thumb-strip">
+                <div class="thumb-item active" onclick="switchActivity(this)"
+                     data-img="{% static 'img/stanok_foto.png' %}"
+                     data-tag="Ravshan Yodik Production"
+                     data-title="{{ activity.description|truncatewords:8 }}"
+                     data-text="{{ activity.description }}">
+                    <img src="{% static 'img/stanok_foto.png' %}" alt="Производство">
+                </div>
+                <div class="thumb-item" onclick="switchActivity(this)"
+                     data-img="{% static 'img/siniy_sklad_foto.png' %}"
+                     data-tag="Оборудование"
+                     data-title="Современное производственное оборудование"
+                     data-text="Наш завод оснащён новейшим оборудованием европейских производителей, что позволяет обеспечивать высокое качество и точные сроки выполнения заказов.">
+                    <img src="{% static 'img/siniy_sklad_foto.png' %}" alt="Оборудование">
+                </div>
+                <div class="thumb-item" onclick="switchActivity(this)"
+                     data-img="{% static 'img/sklad_foto.png' %}"
+                     data-tag="Склад и логистика"
+                     data-title="Собственный склад и развитая логистика"
+                     data-text="Располагаем собственным складским комплексом и развитой логистической инфраструктурой для своевременной доставки продукции в любую точку региона.">
+                    <img src="{% static 'img/sklad_foto.png' %}" alt="Склад">
+                </div>
+            </div>
+
+            <!-- Цифры -->
+            <div class="stats-grid">
+                {% for stat in stats %}
+                <div class="stat-card">
+                    <div class="stat-number">{{ stat.number }}</div>
+                    <div class="stat-label">{{ stat.label }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="activity-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#f7f7f2" d="M0,60 C200,110 400,10 600,60 C800,110 1000,10 1200,60 C1320,90 1400,50 1440,60 L1440,120 L0,120 Z"/>
+                <path fill="none" stroke="#2d8c2d" stroke-width="1.4" d="M0,80 C180,30 360,120 540,70 C720,20 900,110 1080,60 C1260,10 1380,80 1440,55"/>
+                <path fill="none" stroke="#2d8c2d" stroke-width="0.8" opacity=".5" d="M0,95 C200,45 400,130 600,80 C800,30 1000,120 1200,70 C1320,40 1400,95 1440,75"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ══ 2. НАШИ СОТРУДНИКИ ══ -->
+    <section class="team-sec" id="team">
+        <h2 class="sec-title">Наши сотрудники</h2>
+
+        <div class="carousel-wrap" id="carouselWrap">
+            <div class="carousel-track" id="carouselTrack">
+                {% for worker in workers %}
+                <div class="c-card">
+                    <div class="c-bg">
+                        <img src="{{ worker.image.url }}" alt="">
+                    </div>
+                    <div class="c-info">
+                        <div class="c-name">{{ worker.name }}</div>
+                        <div class="c-role">{{ worker.work }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="carousel-nav">
+            <div class="c-dots" id="cDots"></div>
+            <div class="c-arrows">
+                <button class="c-arr" id="cPrev"><i class="bi bi-arrow-left"></i></button>
+                <button class="c-arr" id="cNext"><i class="bi bi-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ 3. НАШИ ПРЕИМУЩЕСТВА ══ -->
+    <section class="sec adv-sec" id="advantages">
+        <div class="sec-inner">
+            <h2 class="sec-title">Наши преимущества</h2>
+            <div class="adv-grid">
+                <div class="adv-card">
+                    <div class="adv-icon green"><i class="bi bi-graph-up-arrow"></i></div>
+                    <div class="adv-card-title">Ликвидность</div>
+                    <p class="adv-card-text">Стабильный финансовый поток и гибкие условия оплаты для каждого партнёра. Работаем с любыми объёмами заказов.</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon blue"><i class="bi bi-shield-check"></i></div>
+                    <div class="adv-card-title">Надёжность</div>
+                    <p class="adv-card-text">Более 12 лет безупречной работы на рынке упаковки. Сертификаты качества ISO 9001 и постоянный контроль производства.</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon org"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <div class="adv-card-title">Эффективный интеллект</div>
+                    <p class="adv-card-text">Современные технологии производства и умное управление процессами позволяют снижать себестоимость без потери качества.</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon teal"><i class="bi bi-star-fill"></i></div>
+                    <div class="adv-card-title">Уникальность</div>
+                    <p class="adv-card-text">Разрабатываем индивидуальные упаковочные решения под любые требования брендов и продуктов клиента.</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon red"><i class="bi bi-heart-fill"></i></div>
+                    <div class="adv-card-title">Клиентоориентированность</div>
+                    <p class="adv-card-text">Персональный менеджер, быстрая обратная связь и готовность решать нестандартные задачи — наш стандарт сервиса.</p>
+                </div>
+                <div class="adv-card">
+                    <div class="adv-icon pur"><i class="bi bi-people-fill"></i></div>
+                    <div class="adv-card-title">Активный мультибизнес</div>
+                    <p class="adv-card-text">Комплексные решения для разных отраслей: пищевая промышленность, логистика, ретейл, фармацевтика и многое другое.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ 4. НАШИ ПАРТНЁРЫ ══ -->
+    <section class="sec partners-sec">
+        <div class="sec-inner">
+            <h2 class="sec-title">Наши партнёры</h2>
+        </div>
+        <div class="partners-slider-wrap">
+            <div class="partners-track" id="partnersTrack">
+                <div class="p-item"><span class="p-gpay"><span>G</span><span>Pay</span></span></div>
+                <div class="p-item"><span class="p-samsung">SAMSUNG Pay</span></div>
+                <div class="p-item"><div class="p-mc"><div class="p-mc-r"></div><div class="p-mc-y-1"></div></div></div>
+                <div class="p-item"><span class="p-klarna">Klarna.</span></div>
+                <div class="p-item"><span class="p-shoppay">shop<b>Pay</b></span></div>
+                <div class="p-item"><span class="p-applepay">Apple Pay</span></div>
+                <div class="p-item"><span class="p-western">WESTERN<br>UNION</span></div>
+                <div class="p-item"><div class="p-mc"><div class="p-mc-r"></div><div class="p-mc-y-2"></div></div></div>
+                <div class="p-item"><span class="p-skrill">Skrill</span></div>
+                <div class="p-item"><span class="p-amazon">amazon <span>pay</span></span></div>
+                <div class="p-item"><span class="p-stripe">stripe</span></div>
+                <div class="p-item"><span class="p-payoneer">Payoneer</span></div>
+                <div class="p-item">
+                    <div class="p-visa-mc">
+                        <span style="font-size:14px;font-weight:900;color:#1A1F71;font-style:italic;">VISA</span>
+                        <div class="p-mc" style="margin-left:4px;">
+                            <div class="p-mc-r" style="width:18px;height:18px;"></div>
+                            <div class="p-mc-y-1" style="width:18px;height:18px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-item"><span class="p-cashapp">Cash App</span></div>
+                <div class="p-item"><span class="p-bitcoin">&#8383;itcoin</span></div>
+                <div class="p-item"><span class="p-visa2">VISA</span></div>
+                <div class="p-item"><span class="p-moneygram">MoneyGram</span></div>
+                <div class="p-item"><span class="p-paypal"><span>Pay</span><span>Pal</span></span></div>
+                <div class="p-item"><span class="p-square">■ Square</span></div>
+                <div class="p-item"><span class="p-ethereum">⬡ ethereum</span></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ══ 5. ОТЗЫВЫ ══ -->
+<section class="sec">
+    <div class="sec-inner">
+        <h2 class="sec-title">Отзывы клиентов</h2>
+        <div class="reviews-grid">
+            {% for comment in comments %}
+            <div class="review-card">
+                <span class="review-name">{{ comment.username }}</span>
+                <div class="review-stars">
+                    {% for i in comment.mark|times %}★{% endfor %}
+                </div>
+                <p class="review-text">{{ comment.comment }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══ 6. ФОРМА ══ -->
+<section class="sec contact-sec" id="contact">
+    <div class="sec-inner">
+        <div class="contact-grid">
+            <div class="contact-left">
+                <h2 class="contact-left-title">Свяжитесь с нашим специалистом</h2>
+                <p class="contact-left-text">Заинтересованы в сотрудничестве или остались вопросы? Заполните форму обратной связи и наши менеджеры обязательно свяжутся с вами.</p>
+                <div class="contact-badges">
+                    <div class="contact-badge">
+                        <div class="contact-badge-icon">🌿</div>
+                        <div class="contact-badge-text">Бережём вашу<br>конфиденциальность</div>
+                    </div>
+                    <div class="contact-badge">
+                        <div class="contact-badge-icon">⏱</div>
+                        <div class="contact-badge-text">Отвечаем в течение<br>15 минут в рабочее время</div>
+                    </div>
+                </div>
+                <a href="tel:+998933911171" class="contact-phone-big">+998 (93) 391-11-71</a>
+            </div>
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div class="contact-card">
+                    <div>
+                        <label class="contact-card-label">Контактное лицо</label>
+                        <input type="text" name="name" placeholder="Ф.И.О." required>
+                    </div>
+                    <div class="contact-card-row">
+                        <div>
+                            <label class="contact-card-label">Телефон</label>
+                            <input type="tel" name="phone" placeholder="+998 (00) 000-00-00" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="contact-card-label">Комментарий</label>
+                        <textarea name="message" placeholder="Напишите суть вашего вопроса"></textarea>
+                    </div>
+                    <label class="contact-card-check">
+                        <input type="checkbox" id="agreeCheck"
+                               onchange="document.getElementById('submitBtn').disabled = !this.checked;">
+                        Нажимая кнопку я соглашаюсь с политикой конфиденциальности
+                    </label>
+                    <button type="submit" class="contact-card-submit" id="submitBtn" disabled>
+                        Связаться с нами
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* ══ ACTIVITY SLIDER (из index.html) ══ */
+function switchActivity(el) {
+  document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+
+  const img  = document.getElementById('displayImg');
+  const info = document.querySelector('.display-info');
+
+  img.style.opacity  = '0';
+  info.style.opacity = '0';
+
+  setTimeout(() => {
+    img.src = el.dataset.img;
+    document.getElementById('displayTag').textContent   = el.dataset.tag;
+    document.getElementById('displayTitle').textContent = el.dataset.title;
+    document.getElementById('displayText').textContent  = el.dataset.text;
+    img.style.opacity  = '1';
+    info.style.opacity = '1';
+  }, 280);
+}
+
+/* ══ PARTNERS SLIDER — бесконечная прокрутка ══ */
+(function () {
+  const track = document.getElementById('partnersTrack');
+  if (!track) return;
+  track.innerHTML += track.innerHTML; // дублируем для бесшовного loop
+})();
+
+/* ══ CAROUSEL СОТРУДНИКОВ ══ */
+document.addEventListener('DOMContentLoaded', function () {
+  const wrap  = document.getElementById('carouselWrap');
+  const track = document.getElementById('carouselTrack');
+  if (!wrap || !track) return;
+
+  const cards  = Array.from(track.querySelectorAll('.c-card'));
+  const dotsEl = document.getElementById('cDots');
+  const n      = cards.length;
+  let cur      = 0;
+
+  cards.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'c-dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+
+  function render() {
+    const wrapW  = wrap.offsetWidth;
+    const ACTIVE = Math.min(360, wrapW * 0.42);
+    const SIDE   = ACTIVE * 0.76;
+    const SMALL  = ACTIVE * 0.62;
+    const GAP    = 16;
+
+    cards.forEach((c, i) => {
+      c.classList.remove('is-active', 'is-side');
+      const dist = Math.abs(i - cur);
+      if (dist === 0)      { c.classList.add('is-active'); c.style.width = ACTIVE + 'px'; }
+      else if (dist === 1) { c.classList.add('is-side');   c.style.width = SIDE   + 'px'; }
+      else                 {                               c.style.width = SMALL  + 'px'; }
+      c.style.margin = '0 ' + GAP + 'px';
+    });
+
+    let offsetToActive = 0;
+    for (let i = 0; i < cur; i++) {
+      const dist = Math.abs(i - cur);
+      const w = dist === 0 ? ACTIVE : dist === 1 ? SIDE : SMALL;
+      offsetToActive += w + GAP * 2;
+    }
+    const shift = wrapW / 2 - ACTIVE / 2 - offsetToActive;
+    track.style.transform  = `translateX(${shift}px)`;
+    track.style.transition = 'transform .5s cubic-bezier(.4,0,.2,1)';
+
+    dotsEl.querySelectorAll('.c-dot').forEach((d, i) =>
+      d.classList.toggle('on', i === cur)
+    );
+  }
+
+  function go(i) { cur = ((i % n) + n) % n; render(); }
+
+  document.getElementById('cNext').addEventListener('click', () => go(cur + 1));
+  document.getElementById('cPrev').addEventListener('click', () => go(cur - 1));
+
+  let sx = 0;
+  wrap.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  wrap.addEventListener('touchend',   e => {
+    const dx = sx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) go(cur + (dx > 0 ? 1 : -1));
+  });
+
+  cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== cur) go(i); }));
+
+  requestAnimationFrame(() => render());
+  window.addEventListener('resize', render);
+});
+</script>
+{% endblock %}

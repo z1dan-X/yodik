@@ -1,0 +1,704 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+{% block title %}Ravshan Yodik Production{% endblock %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  background-image: url("{% static 'img/element_1.jpg' %}");
+  background-size: auto;
+  background-position: center top;
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
+:root {
+  --green:      #2d8c2d;
+  --green-dark: #1a6b1a;
+  --text:       #111;
+  --text-mid:   #444;
+  --text-dim:   #777;
+  --bg:         #f7f7f2;
+  --white:      #ffffff;
+  --border:     #e8e8e0;
+  --font:       'Montserrat', sans-serif;
+}
+
+
+/* ══ SECTION COMMON ══ */
+.sec { padding: 72px 0; }
+.sec-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sec-title {
+  font-family: var(--font); font-size: 26px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: var(--text); text-align: center; margin: 0 0 48px;
+}
+
+/* ══ 1. ОСНОВНАЯ ДЕЯТЕЛЬНОСТЬ ══ */
+.activity-display {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  min-height: 360px; margin-bottom: 12px;
+}
+.display-image { position: relative; overflow: hidden; }
+.display-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s; }
+.display-tag {
+  position: absolute; top: 18px; left: 18px;
+  background: var(--green); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 4px;
+}
+.display-info {
+  background: #fff; padding: 40px 36px;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  transition: opacity .3s;
+}
+.display-info-tag { font-size: 11px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .12em; }
+.display-info-title { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.3; margin: 0; }
+.display-info-text  { font-size: 14px; color: var(--text-mid); line-height: 1.75; margin: 0; }
+
+.thumb-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 8px; }
+.thumb-item {
+  position: relative; cursor: pointer; border-radius: 8px; overflow: hidden;
+  aspect-ratio: 16/10; border: 3px solid transparent;
+  transition: border-color .25s, transform .2s;
+}
+.thumb-item:hover { transform: translateY(-3px); }
+.thumb-item.active { border-color: var(--green); }
+.thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .25s; }
+.thumb-item:not(.active) img { filter: brightness(.7); }
+.thumb-item.active img { filter: brightness(1); }
+.thumb-item.active::after {
+  content: ''; position: absolute; bottom: 7px; left: 50%;
+  transform: translateX(-50%); width: 8px; height: 8px;
+  background: var(--green); border-radius: 50%; border: 2px solid #fff;
+}
+
+
+
+/* ══ 2. ПРОДУКЦИЯ ЗАВОДА ══ */
+.products-sec { background: transparent; }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 24px 20px;
+  border: 1px solid var(--border);
+  transition: box-shadow .25s, transform .2s;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.product-card:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  transform: translateY(-4px);
+}
+
+/* Картинка по центру сверху */
+.product-card-img-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  min-height: 130px;
+}
+.product-card-img-wrap img {
+  max-width: 160px;
+  max-height: 130px;
+  object-fit: contain;
+}
+
+.product-card-title {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+.product-card-text {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.product-card-btn {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background .2s;
+  width: 100%;
+  text-align: center;
+}
+.product-card-btn:hover { background: var(--green-dark); color: #fff; }
+
+
+
+
+/* ══ 3. УСЛУГИ ══ */
+.services-list { display: flex; flex-direction: column; }
+.service-block {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 300px; overflow: hidden;
+}
+.service-block.reverse .service-img  { order: 2; }
+.service-block.reverse .service-info { order: 1; }
+.service-img { overflow: hidden; }
+.service-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.service-block:hover .service-img img { transform: scale(1.04); }
+.service-info {
+  padding: 48px 44px;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  background: #fff;
+}
+.service-info-title {
+  font-family: var(--font); font-size: 17px; font-weight: 800;
+  color: var(--green); line-height: 1.3; margin: 0; text-transform: uppercase;
+}
+.service-info-text { font-size: 14px; color: var(--text-mid); line-height: 1.8; margin: 0; }
+
+/* ══ 4. ПАРТНЁРЫ ══ */
+.partners-sec { background: transparent; }
+.partners-box { border: 2px solid #1e90ff; border-radius: 12px; overflow: hidden; background: #fff; }
+.partners-row { display: grid; grid-template-columns: repeat(5,1fr); border-bottom: 1px solid #e8eaf0; }
+.partners-row:last-child { border-bottom: none; }
+.partner-cell {
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 16px; border-right: 1px solid #e8eaf0;
+  min-height: 72px; transition: background .2s; font-family: var(--font);
+}
+.partner-cell:last-child { border-right: none; }
+.partner-cell:hover { background: #f0f6ff; }
+.p-gpay { font-weight: 800; font-size: 15px; letter-spacing: -.5px; }
+.p-gpay span:first-child { color: #4285F4; }
+.p-gpay span:last-child  { color: #34A853; }
+.p-samsung   { font-size: 11px; font-weight: 700; color: #1428A0; }
+.p-klarna    { font-size: 15px; font-weight: 800; color: #FFB3C7; background: #17120E; padding: 4px 10px; border-radius: 4px; }
+.p-shoppay   { font-size: 12px; font-weight: 800; color: #5A31F4; }
+.p-applepay  { font-size: 13px; font-weight: 700; color: #000; }
+.p-western   { font-size: 10px; font-weight: 700; color: #FFCC00; background: #1C1C1C; padding: 4px 8px; border-radius: 3px; line-height: 1.2; text-align: center; }
+.p-mc        { display: flex; align-items: center; }
+.p-mc-r      { width: 22px; height: 22px; background: #EB001B; border-radius: 50%; margin-right: -8px; }
+.p-mc-y-1      { width: 22px; height: 22px; background: #F79E1B; border-radius: 50%; opacity: .9; }
+.p-mc-y-2      { width: 22px; height: 22px; background: #458FB1; border-radius: 50%; opacity: .9; }
+.p-skrill    { font-size: 14px; font-weight: 800; color: #862165; }
+.p-amazon    { font-size: 11px; font-weight: 700; color: #232F3E; }
+.p-amazon span { color: #FF9900; }
+.p-stripe    { font-size: 16px; font-weight: 800; color: #635BFF; letter-spacing: -.5px; }
+.p-payoneer  { font-size: 12px; font-weight: 700; color: #FF4800; }
+.p-visa-mc   { display: flex; gap: 4px; align-items: center; }
+.p-cashapp   { font-size: 12px; font-weight: 700; color: #00D632; }
+.p-bitcoin   { font-size: 12px; font-weight: 800; color: #F7931A; }
+.p-visa2     { font-size: 16px; font-weight: 900; color: #1A1F71; font-style: italic; }
+.p-moneygram { font-size: 11px; font-weight: 700; color: #D0021B; }
+.p-paypal    { font-size: 13px; font-weight: 800; }
+.p-paypal span:first-child { color: #003087; }
+.p-paypal span:last-child  { color: #009CDE; }
+.p-square    { font-size: 12px; font-weight: 700; color: #fff; background: #000; padding: 4px 10px; border-radius: 4px; }
+.p-ethereum  { font-size: 12px; font-weight: 700; color: #627EEA; }
+
+
+/* ══ PARTNERS SLIDER ══ */
+.partners-slider-wrap {
+  overflow: hidden;
+  border-top: 1px solid #e8eaf0;
+  border-bottom: 1px solid #e8eaf0;
+  background: #fff;
+  padding: 0;
+}
+
+.partners-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: partnersScroll 30s linear infinite;
+}
+
+.partners-track:hover { animation-play-state: paused; }
+
+.p-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  height: 72px;
+  border-right: 1px solid #e8eaf0;
+  padding: 0 24px;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.p-item:hover { background: #f0f6ff; }
+
+@keyframes partnersScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+
+/* ══ 5. ОТЗЫВЫ ══ */
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.review-card {
+  background: #fff; border-radius: 10px; padding: 28px 24px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: box-shadow .2s;
+}
+.review-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+.review-name {
+  font-size: 15px; font-weight: 800;
+  color: var(--text); text-transform: uppercase;
+  letter-spacing: .04em; margin: 0;
+}
+.review-stars {
+  color: #f5a623; font-size: 22px;
+  letter-spacing: 3px; line-height: 1;
+}
+.review-text {
+  font-size: 13.5px; color: var(--text-mid);
+  line-height: 1.7; margin: 0; flex: 1;
+}
+
+/* ══ 6. ФОРМА ══ */
+.contact-sec {
+  position: relative; overflow: hidden;
+  background-image: url("{% static 'bg/background_form_1.jpg' %}");
+  background-size: cover; background-position: center;
+  min-height: 520px;
+}
+.contact-sec::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(0,0,0,0.30); z-index: 0;
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  align-items: center; position: relative; z-index: 1;
+  padding: 60px 0;
+}
+.contact-left { display: flex; flex-direction: column; gap: 20px; }
+.contact-left-title {
+  font-family: var(--font); font-size: 32px; font-weight: 800;
+  color: #fff; line-height: 1.2; margin: 0; text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+.contact-left-text {
+  font-size: 14px; color: rgba(255,255,255,.9); line-height: 1.7; margin: 0;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3); max-width: 340px;
+}
+.contact-badges { display: flex; gap: 14px; flex-wrap: wrap; }
+.contact-badge {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px; padding: 10px 14px;
+}
+.contact-badge-icon { font-size: 22px; line-height: 1; }
+.contact-badge-text { font-size: 11px; font-weight: 600; color: #fff; line-height: 1.35; font-family: var(--font); }
+.contact-phone-big {
+  font-family: var(--font); font-size: 26px; font-weight: 800;
+  color: #fff; text-decoration: none; margin-top: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3); transition: opacity .2s;
+}
+.contact-phone-big:hover { opacity: .85; color: #fff; }
+.contact-card {
+  background: #7e6d5b; border-radius: 16px; padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+}
+.contact-card-label {
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85);
+  font-family: var(--font); display: block; margin-bottom: 4px;
+}
+.contact-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 202%;
+   }
+.contact-card input, .contact-card textarea {
+  width: 100%; padding: 12px 16px; border: none; border-radius: 8px;
+  background: #fff; color: #222;
+  font-family: var(--font); font-size: 14px; outline: none; transition: box-shadow .2s;
+}
+.contact-card input::placeholder, .contact-card textarea::placeholder { color: #aaa; }
+.contact-card input:focus, .contact-card textarea:focus { box-shadow: 0 0 0 3px rgba(255,255,255,0.6); }
+.contact-card textarea { resize: vertical; min-height: 96px; }
+.contact-card-check {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; color: rgba(255,255,255,.9);
+  font-family: var(--font); line-height: 1.5; cursor: pointer;
+}
+.contact-card-check input[type=checkbox] {
+  width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; accent-color: #fff;
+}
+.contact-card-submit {
+  background: transparent; color: #fff;
+  border: 2px solid #fff; border-radius: 8px; padding: 13px;
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: background .25s, color .25s, opacity .25s; width: 100%;
+}
+.contact-card-submit:not(:disabled):hover { background: #fff; color: var(--green); }
+.contact-card-submit:disabled {
+  opacity: 0.45; cursor: not-allowed; background: transparent;
+  color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.4);
+}
+
+/* ══ TELEGRAM ══ */
+.telegram-float {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 52px; height: 52px; background: #229ED9; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,.45);
+  z-index: 998; text-decoration: none; transition: transform .2s;
+}
+.telegram-float:hover { transform: scale(1.1); }
+.telegram-float svg { width: 28px; height: 28px; fill: #fff; }
+
+/* ════ TABLET ≤ 900px ════ */
+@media (max-width: 900px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .activity-display { grid-template-columns: 1fr; }
+  .display-image    { aspect-ratio: 16/9; }
+  .display-info     { padding: 28px 24px; }
+  .products-grid    { grid-template-columns: repeat(2,1fr); }
+  .service-block    { grid-template-columns: 1fr; }
+  .service-block.reverse .service-img  { order: 0; }
+  .service-block.reverse .service-info { order: 0; }
+  .service-img      { aspect-ratio: 16/9; }
+  .partners-row     { grid-template-columns: repeat(3,1fr); }
+  .reviews-grid     { grid-template-columns: repeat(2,1fr); }
+  .contact-grid     { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+  .contact-left-title { font-size: 26px; }
+  .contact-badges   { flex-wrap: wrap; }
+}
+
+/* ════ MOBILE ≤ 460px ════ */
+@media (max-width: 460px) {
+  .sec          { padding: 48px 0; }
+  .sec-title    { font-size: 20px; margin-bottom: 28px; }
+  .sec-inner    { padding: 0 14px; }
+
+  /* Деятельность */
+  .thumb-strip  { gap: 6px; }
+  .display-info { padding: 20px 16px; }
+  .display-info-title { font-size: 16px; }
+  .display-info-text  { font-size: 13px; }
+
+  /* Продукция */
+    .products-grid {grid-template-columns: repeat(2, 1fr);gap: 10px;}
+    .product-card {padding: 14px 10px;}
+    .product-card-img-wrap {min-height: 70px;}
+    .product-card-img-wrap img {max-width: 90px;max-height: 70px;}
+    .product-card-title {font-size: 11px;}
+    .product-card-text {font-size: 10px;}
+    .product-card-btn {font-size: 10px;padding: 8px;}
+
+  /* Услуги */
+  .service-info  { padding: 28px 20px; }
+  .service-info-title { font-size: 14px; }
+  .service-info-text  { font-size: 13px; }
+
+  /* Партнёры */
+  .partners-row  { grid-template-columns: repeat(3,1fr); }
+  .partner-cell  { padding: 14px 8px; min-height: 56px; }
+
+  /* Отзывы */
+  .reviews-grid  { grid-template-columns: 1fr; }
+  .review-name   { font-size: 14px; }
+  .review-stars  { font-size: 20px; }
+  .review-text   { font-size: 13px; }
+  .review-card   { padding: 20px 16px; }
+
+  /* Форма */
+  .contact-left-title { font-size: 20px; }
+  .contact-left-text  { font-size: 13px; }
+  .contact-badges     { flex-direction: column; gap: 10px; }
+  .contact-badge      { padding: 8px 12px; }
+  .contact-phone-big  { font-size: 20px; }
+  .contact-card       { padding: 24px 18px; }
+  .contact-card-row   { grid-template-columns: 1fr; width: 100%; }
+
+  /* Telegram */
+  .telegram-float { bottom: 16px; right: 16px; width: 44px; height: 44px; }
+  .telegram-float svg { width: 24px; height: 24px; }
+}
+
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+{% include 'components/_navbar_foto.html' %}
+
+<!-- ══ 1. ОСНОВНАЯ ДЕЯТЕЛЬНОСТЬ ══ -->
+<section class="sec" id="activity">
+    <div class="sec-inner">
+        <h2 class="sec-title">Основная деятельность</h2>
+        <div class="activity-display">
+            <div class="display-image">
+                <img id="displayImg" src="{% static 'img/stanok_foto.png' %}" alt="">
+                <span class="display-tag">Ravshan Yodik Production</span>
+            </div>
+            <div class="display-info">
+                <div class="display-info-tag" id="displayTag">Ravshan Yodik Production</div>
+                <h3 class="display-info-title" id="displayTitle">Ваш партнёр в производстве качественных коробок</h3>
+                <p class="display-info-text" id="displayText">Мы создаём превосходные упаковочные решения, используя
+                    передовые технологии и материалы. Доверьтесь нам для защиты и транспортировки ваших товаров.</p>
+            </div>
+        </div>
+        <div class="thumb-strip">
+            <div class="thumb-item active" onclick="switchActivity(this)"
+                 data-img="{% static 'img/stanok_foto.png' %}"
+                 data-tag="Ravshan Yodik Production"
+                 data-title="Ваш партнёр в производстве качественных коробок"
+                 data-text="Мы создаём превосходные упаковочные решения, используя передовые технологии и материалы. Доверьтесь нам для защиты и транспортировки ваших товаров.">
+                <img src="{% static 'img/stanok_foto.png' %}" alt="Производство 1">
+            </div>
+            <div class="thumb-item" onclick="switchActivity(this)"
+                 data-img="{% static 'img/siniy_sklad_foto.png' %}"
+                 data-tag="Оборудование"
+                 data-title="Современное производственное оборудование"
+                 data-text="Наш завод оснащён новейшим оборудованием европейских производителей, что позволяет обеспечивать высокое качество и точные сроки выполнения заказов.">
+                <img src="{% static 'img/siniy_sklad_foto.png' %}" alt="Производство 2">
+            </div>
+            <div class="thumb-item" onclick="switchActivity(this)"
+                 data-img="{% static 'img/sklad_foto.png' %}"
+                 data-tag="Склад и логистика"
+                 data-title="Собственный склад и развитая логистика"
+                 data-text="Располагаем собственным складским комплексом и развитой логистической инфраструктурой для своевременной доставки продукции в любую точку региона.">
+                <img src="{% static 'img/sklad_foto.png' %}" alt="Производство 3">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ 2. ПРОДУКЦИЯ ЗАВОДА ══ -->
+<section class="sec products-sec" id="catalog">
+  <div class="sec-inner">
+    <h2 class="sec-title" style="text-align:left;">Продукция завода</h2>
+    <div class="products-grid">
+      {% for product in products %}
+      <div class="product-card">
+        <div class="product-card-img-wrap">
+          <img src="{{ product.preview.url }}" alt="{{ product.title }}">
+        </div>
+        <div class="product-card-title">{{ product.title }}</div>
+        <div class="product-card-text">{{ product.description }}</div>
+        <a href="{% url 'shop:product_detail' product.slug %}" class="product-card-btn">
+          Подробнее о товаре
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3. УСЛУГИ ══ -->
+<section class="sec" id="services" style="padding-top:0;padding-bottom:0;">
+    <div class="services-list">
+        <div class="service-block">
+            <div class="service-img">
+                <img src="{% static 'img/stanok_foto.png' %}" alt="Индивидуальный дизайн коробки">
+            </div>
+            <div class="service-info">
+                <h3 class="service-info-title">Индивидуальный дизайн коробки</h3>
+                <p class="service-info-text">Разработка индивидуального дизайна бумажной коробки включает определение
+                    размеров и формы коробки, выбор материала, определение цветовой палитры и графического стиля,
+                    использование дополнительных отделочных элементов, учёт дополнительных функций, брендирование и
+                    установление сроков и бюджета.</p>
+            </div>
+        </div>
+        <div class="service-block reverse" style="background:#f7f7f2;">
+            <div class="service-img">
+                <img src="{% static 'img/siniy_sklad_foto.png' %}" alt="Штанцформы">
+            </div>
+            <div class="service-info" style="background:#f7f7f2;">
+                <h3 class="service-info-title">Штанцформы</h3>
+                <p class="service-info-text">Мы предлагаем услуги по изготовлению штанцформ, которые позволяют создавать
+                    уникальные формы и дизайны для вашей упаковки. Наши опытные дизайнеры и технические специалисты
+                    помогут вам разработать эффективные и функциональные штанцформы.</p>
+            </div>
+        </div>
+        <div class="service-block">
+            <div class="service-img">
+                <img src="{% static 'img/sklad_foto.png' %}" alt="Поставка стреч-плёнок">
+            </div>
+            <div class="service-info">
+                <h3 class="service-info-title">Поставка стреч-плёнок и термоусадочных плёнок</h3>
+                <p class="service-info-text">Мы предлагаем поставку высококачественных стреч-плёнок и термоусадочных
+                    плёнок для обеспечения безопасной и надёжной упаковки вашего товара. Наши материалы обладают высокой
+                    прочностью и защитными свойствами.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ 4. ПАРТНЁРЫ ══ -->
+<section class="sec partners-sec">
+    <div class="sec-inner">
+        <h2 class="sec-title">Наши партнёры</h2>
+    </div>
+    <div class="partners-slider-wrap">
+        <div class="partners-track" id="partnersTrack">
+            <div class="p-item"><span class="p-gpay"><span>G</span><span>Pay</span></span></div>
+            <div class="p-item"><span class="p-samsung">SAMSUNG Pay</span></div>
+            <div class="p-item"><div class="p-mc"><div class="p-mc-r"></div><div class="p-mc-y-1"></div></div></div>
+            <div class="p-item"><span class="p-klarna">Klarna.</span></div>
+            <div class="p-item"><span class="p-shoppay">shop<b>Pay</b></span></div>
+            <div class="p-item"><span class="p-applepay">Apple Pay</span></div>
+            <div class="p-item"><span class="p-western">WESTERN<br>UNION</span></div>
+            <div class="p-item"><div class="p-mc"><div class="p-mc-r"></div><div class="p-mc-y-2"></div></div></div>
+            <div class="p-item"><span class="p-skrill">Skrill</span></div>
+            <div class="p-item"><span class="p-amazon">amazon <span>pay</span></span></div>
+            <div class="p-item"><span class="p-stripe">stripe</span></div>
+            <div class="p-item"><span class="p-payoneer">Payoneer</span></div>
+            <div class="p-item">
+                <div class="p-visa-mc">
+                    <span style="font-size:14px;font-weight:900;color:#1A1F71;font-style:italic;">VISA</span>
+                    <div class="p-mc" style="margin-left:4px;">
+                        <div class="p-mc-r" style="width:18px;height:18px;"></div>
+                        <div class="p-mc-y-1" style="width:18px;height:18px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-item"><span class="p-cashapp">Cash App</span></div>
+            <div class="p-item"><span class="p-bitcoin">&#8383;itcoin</span></div>
+            <div class="p-item"><span class="p-visa2">VISA</span></div>
+            <div class="p-item"><span class="p-moneygram">MoneyGram</span></div>
+            <div class="p-item"><span class="p-paypal"><span>Pay</span><span>Pal</span></span></div>
+            <div class="p-item"><span class="p-square">■ Square</span></div>
+            <div class="p-item"><span class="p-ethereum">⬡ ethereum</span></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ══ 5. ОТЗЫВЫ ══ -->
+<section class="sec">
+    <div class="sec-inner">
+        <h2 class="sec-title">Отзывы клиентов</h2>
+        <div class="reviews-grid">
+            {% for comment in comments %}
+            <div class="review-card">
+                <span class="review-name">{{ comment.username }}</span>
+                <div class="review-stars">
+                    {% for i in comment.mark|times %}★{% endfor %}
+                </div>
+                <p class="review-text">{{ comment.comment }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ══ 6. ФОРМА ══ -->
+<section class="sec contact-sec" id="contact">
+    <div class="sec-inner">
+        <div class="contact-grid">
+            <div class="contact-left">
+                <h2 class="contact-left-title">Свяжитесь с нашим специалистом</h2>
+                <p class="contact-left-text">Заинтересованы в сотрудничестве или остались вопросы? Заполните форму
+                    обратной связи и наши менеджеры обязательно свяжутся с вами.</p>
+                <div class="contact-badges">
+                    <div class="contact-badge">
+                        <div class="contact-badge-icon">🌿</div>
+                        <div class="contact-badge-text">Бережём вашу<br>конфиденциальность</div>
+                    </div>
+                    <div class="contact-badge">
+                        <div class="contact-badge-icon">⏱</div>
+                        <div class="contact-badge-text">Отвечаем в течение<br>15 минут в рабочее время</div>
+                    </div>
+                </div>
+                <a href="tel:+998933911171" class="contact-phone-big">+998 (93) 391-11-71</a>
+            </div>
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div class="contact-card">
+                    <div>
+                        <label class="contact-card-label">Контактное лицо</label>
+                        <input type="text" name="name" placeholder="Ф.И.О." required>
+                    </div>
+                    <div class="contact-card-row">
+                        <div>
+                            <label class="contact-card-label">Телефон</label>
+                            <input type="tel" name="phone" placeholder="+998 (00) 000-00-00" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="contact-card-label">Комментарий</label>
+                        <textarea name="message" placeholder="Напишите суть вашего вопроса"></textarea>
+                    </div>
+                    <label class="contact-card-check">
+                        <input type="checkbox" id="agreeCheck"
+                               onchange="document.getElementById('submitBtn').disabled = !this.checked;">
+                        Нажимая кнопку я соглашаюсь с политикой конфиденциальности
+                    </label>
+                    <button type="submit" class="contact-card-submit" id="submitBtn" disabled>
+                        Связаться с нами
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+
+function switchActivity(el) {
+  document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const img  = document.getElementById('displayImg');
+  const info = document.querySelector('.display-info');
+  img.style.opacity  = '0';
+  info.style.opacity = '0';
+  setTimeout(() => {
+    img.src = el.dataset.img;
+    document.getElementById('displayTag').textContent   = el.dataset.tag;
+    document.getElementById('displayTitle').textContent = el.dataset.title;
+    document.getElementById('displayText').textContent  = el.dataset.text;
+    img.style.opacity  = '1';
+    info.style.opacity = '1';
+  }, 280);
+}
+
+    // ══ PARTNERS SLIDER — дублируем элементы для бесконечной прокрутки ══
+(function() {
+  const track = document.getElementById('partnersTrack');
+  if (!track) return;
+  const clone = track.innerHTML;
+  track.innerHTML += clone; // дублируем для бесшовного loop
+})();
+
+</script>
+{% endblock %}

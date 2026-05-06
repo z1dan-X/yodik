@@ -1,0 +1,334 @@
+{% load static %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* ── Fullscreen hero with bg image ── */
+    .hero {
+        position: relative;
+        width: 100%;
+        height: 100svh;
+        min-height: -webkit-fill-available;
+        background-image: url("{% static 'img/korobka_fotosi.png' %}");
+        background-size: cover;
+        background-position: center right;
+        background-repeat: no-repeat;
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .swiper {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .swiper-slide {
+        position: relative;
+        background-size: cover;
+        background-position: center top;
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .swiper-slide::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+                to right,
+                rgba(238, 237, 230, 0.97) 0%,
+                rgba(238, 237, 230, 0.90) 40%,
+                rgba(238, 237, 230, 0.30) 65%,
+                rgba(238, 237, 230, 0.0) 100%
+        );
+        z-index: 0;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none;
+    }
+
+    /* Content sits above overlay */
+    .hero-inner {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 80px 24px 24px;
+    }
+
+    .col-12 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .swiper-pagination-bullet {
+        width: 12px;
+        height: 12px;
+        opacity: 0.5;
+        background: #2d8c2d;
+        transition: all 0.3s;
+    }
+
+    .swiper-pagination-bullet-active {
+        width: 32px;
+        border-radius: 6px;
+        opacity: 1;
+        background: #2d8c2d;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        max-width: 520px;
+    }
+
+    .hero-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: #111;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin: 0;
+    }
+
+    .hero-subtitle {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 15px;
+        color: #444;
+        line-height: 1.65;
+        max-width: 380px;
+        margin: 0;
+    }
+
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        background: #2d8c2d;
+        color: #fff;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px 26px;
+        border-radius: 6px;
+        width: fit-content;
+        transition: background 0.2s, transform 0.18s;
+        flex-shrink: 0;
+    }
+
+    .hero-btn:hover {
+        background: #1a6b1a;
+        transform: translateY(-2px);
+        color: #fff;
+    }
+
+    /* Telegram float */
+    .telegram-float {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        width: 52px;
+        height: 52px;
+        background: #229ED9;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px rgba(34, 158, 217, 0.45);
+        z-index: 998;
+        text-decoration: none;
+        transition: transform 0.2s;
+    }
+
+    .telegram-float:hover {
+        transform: scale(1.1);
+    }
+
+    .telegram-float svg {
+        width: 28px;
+        height: 28px;
+        fill: #fff;
+    }
+
+    /* ════════════════════
+       TABLET ≤ 900px
+    ════════════════════ */
+    @media (max-width: 900px) {
+        .hero {
+            background-position: center center;
+            height: 100vh;
+        }
+
+        .hero::before {
+            background: linear-gradient(
+      to bottom,
+      rgba(238,237,230,0.95) 0%,
+      rgba(238,237,230,0.80) 45%,
+      rgba(238,237,230,0.15) 100%
+    );
+        }
+
+        .hero-inner {
+            padding: 60px 24px;
+        }
+
+        .hero-title {
+            font-size: 26px;
+        }
+    }
+
+    /* ════════════════════
+       MOBILE ≤ 460px
+    ════════════════════ */
+    @media (max-width: 460px) {
+        .col-12 {
+        flex-direction: row;   /* ← горизонтально */
+        flex-wrap: wrap;
+        gap: 10px;
+        }
+
+        .hero {
+        height: 100svh; /* svh лучше на мобильных (учитывает адресную строку) */
+        }
+
+        .hero-inner {
+            padding: 80px 16px 24px;
+            align-items: flex-start;
+        }
+
+        .hero-title {
+            font-size: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 13.5px;
+        }
+
+        .hero-btn {
+            font-size: 12px;
+            padding: 10px 14px;
+        }
+
+        .telegram-float {
+            bottom: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+        }
+
+        .telegram-float svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+</style>
+
+<section class="hero">
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            {% for home_slide in home_slides %}
+
+            <div class="swiper-slide"
+                 style="background-image: url('{% if home_slide.image %}{{ home_slide.image.url }}{% else %}{% static 'img/stanok_foto.png' %}{% endif %}');">
+                <div class="hero-inner">
+                    <div class="hero-text">
+
+                        <h1 class="hero-title">
+                            {% if home_slide.title %}
+                                {{ home_slide.title }}
+                            {% else %}
+                                RAVSHAN YODIK PRODUCTION —
+                                международный производитель
+                                упаковки и бумажной продукции
+                            {% endif %}
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            {% if home_slide.subtitle %}
+                                {{ home_slide.subtitle }}
+                            {% else %}
+                                Картонная бумага, коробки, цветная упаковка, стрейч-пленка и
+                                гигиеническая бумага от прямого производителя
+                            {% endif %}
+                        </p>
+
+                        <div class="col-12">
+                            {% if home_slide.first_button_text and home_slide.first_button_link %}
+                                <a href="{{ home_slide.first_button_link }}" class="hero-btn">
+                                    {{ home_slide.first_button_text }}
+                                </a>
+                            {% else %}
+                                <a href="#contact" class="hero-btn">Связаться с нами</a>
+                            {% endif %}
+
+                            {% if home_slide.second_button_text and home_slide.second_button_link %}
+                                <a href="{{ home_slide.second_button_link }}" class="hero-btn">
+                                    {{ home_slide.second_button_text }}
+                                </a>
+                            {% else %}
+                                <a href="{% url 'shop:catalog' %}" class="hero-btn">Посмотреть каталог</a>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</section>
+
+<!-- Telegram float -->
+{% if telegram_link %}
+<a href="{{ telegram_link.link }}" class="telegram-float" target="_blank" rel="noopener" title="Telegram">
+{% else %}
+<a href="#" class="telegram-float" target="_blank" rel="noopener" title="Telegram">
+{% endif %}
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+    </svg>
+</a>
+
+{# ✅ Swiper теперь вне if/else — выполняется ВСЕГДА #}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    loop: true,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+  });
+</script>

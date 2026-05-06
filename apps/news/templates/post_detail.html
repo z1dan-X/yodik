@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ post.title }}
+{% endblock %}
+
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green:    #2d8c2d;
+    --text:     #111;
+    --text-mid: #444;
+    --text-dim: #777;
+    --border:   #e8e8e0;
+    --bg:       #f7f7f2;
+    --font:     'Montserrat', sans-serif;
+  }
+
+  html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  background-image: url("{% static 'img/element_1.jpg' %}");
+  background-size: cover;        /* чтобы растягивалась красиво /
+  background-position: center;   / по центру /
+  background-repeat: no-repeat;
+
+  background-attachment: fixed;  / 🔥 ВОТ ЭТО ГЛАВНОЕ */
+}
+
+  /* ── Хлебные крошки ── */
+  .breadcrumb-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .breadcrumb-bar a { color: var(--text-dim); text-decoration: none; }
+  .breadcrumb-bar a:hover { color: var(--green); }
+  .breadcrumb-bar span { margin: 0 6px; }
+
+  /* ── Страница ── */
+  .news-detail-page {
+    padding: 36px 0 64px;
+  }
+
+  /* ── Основная статья ── */
+  .article-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+
+  .article-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .article-body {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+  .article-body p { margin-bottom: 18px; }
+  .article-body strong { color: var(--text); }
+  .article-body em { font-style: italic; color: #333; }
+  .article-body blockquote {
+    border-left: 3px solid var(--green);
+    padding-left: 16px;
+    margin: 24px 0;
+    font-style: italic;
+    color: #333;
+  }
+
+  /* ── Сайдбар ── */
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--green);
+    display: inline-block;
+  }
+
+  .side-post {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 20px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .side-post:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    transform: translateY(-2px);
+    color: inherit;
+  }
+
+  .side-post-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .side-post-body {
+    padding: 14px 14px 12px;
+  }
+
+  .side-post-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .side-post-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── Mobile ≤ 460px ── */
+  @media (max-width: 460px) {
+    .other-posts { margin-top: 20px; }
+    .news-detail-page { padding: 20px 0 40px; }
+    .article-title { font-size: 18px; }
+    .article-body  { font-size: 14px; }
+    .side-post-img { height: 130px; }
+  }
+</style>
+{% endblock extra_css %}
+
+
+{% block content %}
+
+{% include 'components/_navbar_foto.html' %}
+
+<div class="news-detail-page">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ══ Основная статья ══ -->
+      <div class="col-12 col-lg-8">
+
+        <h1 class="article-title">{{ post.title }}</h1>
+
+        <div class="article-meta">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="2" width="12" height="11" rx="1.5" stroke="#aaa" stroke-width="1.2"/>
+            <path d="M1 5h12" stroke="#aaa" stroke-width="1.2"/>
+            <path d="M4 1v2M10 1v2" stroke="#aaa" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          {{ post.created_at|date:"H:i / d.m.Y" }}
+        </div>
+
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="article-cover">
+
+        <div class="article-body">
+          {{ post.description }}
+        </div>
+
+      </div>
+
+      <!-- ══ Сайдбар ══ -->
+      <div class="other-posts col-12 col-lg-4">
+    <!-- Можно добавить заголовок, чтобы он был на уровне заголовка статьи -->
+    <div class="sidebar-title">Похожие новости</div>
+
+    {% for other in other_posts %}
+    <a href="{% url 'news:post-detail' other.slug %}" class="side-post">
+        <img src="{{ other.image.url }}" alt="{{ other.title }}" class="side-post-img">
+        <div class="side-post-body">
+            <div class="side-post-title">{{ other.title }}</div>
+            <div class="side-post-meta">
+                <svg width="11" height="11" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="2" width="12" height="11" rx="1.5" stroke="#aaa" stroke-width="1.2"/>
+                    <path d="M1 5h12" stroke="#aaa" stroke-width="1.2"/>
+                    <path d="M4 1v2M10 1v2" stroke="#aaa" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+                {{ other.created_at|date:"H:i / d.m.Y" }}
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}

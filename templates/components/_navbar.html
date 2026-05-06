@@ -1,0 +1,407 @@
+{% load static %}
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    .main-navbar {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(232, 232, 232, 0.6);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .navbar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        height: 64px;
+        gap: 32px;
+    }
+
+    .nav-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .nav-logo img {
+        height: 55px;
+        width: auto;
+        display: block;
+    }
+
+    .nav-logo-sub {
+        font-size: 8px;
+        font-weight: 700;
+        color: #2d6a2d;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-top: 1px;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        flex: 1;
+    }
+
+    .nav-links a {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #222;
+        text-decoration: none;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: color 0.2s;
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+        color: #2d8c2d;
+    }
+
+    .nav-links a.active {
+        color: #2d8c2d !important;
+        border-bottom: 2px solid #2d8c2d;
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    .nav-phone {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        color: #2d8c2d;
+        font-size: 13.5px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .nav-phone:hover { color: #1a6b1a; }
+
+    .nav-email {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+        color: #555;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .nav-email i { color: #2d8c2d; }
+    .nav-email:hover { color: #111; }
+
+    .nav-sep { color: #ccc; font-size: 12px; }
+
+    /* Burger */
+    .burger-btn {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        margin-left: auto;
+    }
+
+    .burger-btn span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #333;
+        border-radius: 2px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger-btn.open span:nth-child(2) { opacity: 0; }
+    .burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-top: 1px solid #eee;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        font-family: 'Montserrat', sans-serif;
+        overflow-y: auto;
+        z-index: 998;
+    }
+
+    .mobile-drawer.open { display: block; }
+
+    .mobile-drawer ul {
+        list-style: none;
+        margin: 0;
+        padding: 6px 0;
+    }
+
+    .mobile-drawer ul li a {
+        display: block;
+        padding: 13px 24px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #222;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border-bottom: 1px solid #f4f4f4;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    .mobile-drawer ul li a:hover,
+    .mobile-drawer ul li a.active {
+        background: #f0f8f0;
+        color: #2d8c2d !important;
+    }
+
+    .drawer-contacts {
+        padding: 16px 24px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-top: 1px solid #eee;
+        background: #fafafa;
+    }
+
+    .drawer-contacts a {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2d8c2d;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .drawer-contacts a.mail { color: #555; }
+
+    /* Lang switcher — десктоп */
+    .lang-switcher {
+        display: flex;
+        gap: 6px;
+    }
+
+    .lang-switcher button {
+        background: none;
+        border: 1px solid rgba(45,140,45,0.4);
+        color: #2d8c2d;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s, color .2s;
+    }
+
+    .lang-switcher button:hover,
+    .lang-switcher button.active {
+        background: #2d8c2d;
+        color: #fff;
+        border-color: #2d8c2d;
+    }
+
+    .notranslate { font-family: inherit !important; }
+
+    /* Lang bar — мобилка */
+    .lang-bar-mobile { display: none; }
+
+    /* ════ TABLET ≤ 900px ════ */
+    @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .nav-right { display: none; }
+        .burger-btn { display: flex; }
+        .navbar-inner { gap: 0; }
+    }
+
+    /* ════ MOBILE ≤ 460px ════ */
+    @media (max-width: 460px) {
+        .mobile-drawer { top: 56px; }
+
+        .lang-bar-mobile {
+            display: flex;
+            position: fixed;
+            bottom: 80px;
+            right: 16px;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 999;
+        }
+
+        .lang-bar-mobile button {
+            background: #fff;
+            border: 1px solid #2d8c2d;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #2d8c2d;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: background .2s, color .2s;
+        }
+
+        .lang-bar-mobile button:hover,
+        .lang-bar-mobile button.active {
+            background: #2d8c2d;
+            color: #fff;
+            border-color: #2d8c2d;
+        }
+    }
+</style>
+
+<nav class="main-navbar">
+    <div class="navbar-inner">
+
+        <a href="{% url 'main:home' %}" class="nav-logo">
+            <img src="{% static 'icons/logo.png' %}" alt="Ravshan Yodik">
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'shop:catalog' %}">Каталог</a></li>
+            <li><a href="{% url 'main:services' %}">Услуги</a></li>
+            <li><a href="{% url 'blog:blog' %}">Блог</a></li>
+            <li><a href="{% url 'news:news' %}">Новости</a></li>
+            <li><a href="{% url 'main:contacts' %}">Контакты</a></li>
+            <li><a href="{% url 'main:about_us' %}">О нас</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="tel:+998933911171" class="nav-phone">
+                <i class="bi bi-telephone-fill"></i> +998 (93) 391-11-71
+            </a>
+            <span class="nav-sep">•</span>
+            <a href="mailto:info@grdok.ru" class="nav-email">
+                <i class="bi bi-envelope-fill"></i> info@grdok.ru
+            </a>
+        </div>
+
+        <div class="lang-switcher ms-3">
+            <button onclick="doTranslate('ru')" translate="no" class="notranslate active">РУ</button>
+            <button onclick="doTranslate('en')" translate="no" class="notranslate">EN</button>
+            <button onclick="doTranslate('uz')" translate="no" class="notranslate">UZB</button>
+        </div>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+    <ul id="drawerLinks">
+        <li><a href="{% url 'shop:catalog' %}">Каталог</a></li>
+        <li><a href="{% url 'main:services' %}">Услуги</a></li>
+        <li><a href="{% url 'blog:blog' %}">Блог</a></li>
+        <li><a href="{% url 'news:news' %}">Новости</a></li>
+        <li><a href="{% url 'main:contacts' %}">Контакты</a></li>
+        <li><a href="{% url 'main:about_us' %}">О нас</a></li>
+    </ul>
+    <div class="drawer-contacts">
+        <a href="tel:+998933911171"><i class="bi bi-telephone-fill"></i> +998 (93) 391-11-71</a>
+        <a href="mailto:info@grdok.ru" class="mail"><i class="bi bi-envelope-fill"></i> info@grdok.ru</a>
+    </div>
+    <div class="lang-bar-mobile">
+        <button onclick="doTranslate('ru')" translate="no" class="notranslate active">РУ</button>
+        <button onclick="doTranslate('en')" translate="no" class="notranslate">EN</button>
+        <button onclick="doTranslate('uz')" translate="no" class="notranslate">UZB</button>
+    </div>
+</div>
+
+<!-- Скрытый контейнер Google Translate -->
+<div id="google_translate_element" style="display:none"></div>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+    // Инициализация Google Translate
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+            {
+                pageLanguage: 'ru',
+                includedLanguages: 'ru,en,uz',
+                autoDisplay: false
+            },
+            'google_translate_element'
+        );
+    }
+
+    // Активная ссылка по текущему URL
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('#navLinks a, #drawerLinks a').forEach(function(link) {
+        if (link.getAttribute('href') === currentPath) {
+            link.classList.add('active');
+        }
+    });
+
+    // Бургер
+    const btn = document.getElementById('burgerBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    btn.addEventListener('click', () => {
+        btn.classList.toggle('open');
+        drawer.classList.toggle('open');
+    });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        btn.classList.remove('open');
+        drawer.classList.remove('open');
+    }));
+
+    // Перевод с подсветкой активной кнопки
+    function doTranslate(lang) {
+        // Обновляем active-класс на всех кнопках языка
+        document.querySelectorAll('.lang-switcher button, .lang-bar-mobile button').forEach(function(b) {
+            b.classList.remove('active');
+            if (b.getAttribute('onclick') === "doTranslate('" + lang + "')") {
+                b.classList.add('active');
+            }
+        });
+
+        // Ждём появления select от Google Translate (грузится с задержкой)
+        var attempts = 0;
+        var interval = setInterval(function() {
+            var select = document.querySelector('.goog-te-combo');
+            if (select) {
+                clearInterval(interval);
+                select.value = lang;
+                select.dispatchEvent(new Event('change'));
+            } else if (++attempts > 20) {
+                clearInterval(interval);
+                console.warn('Google Translate не загрузился');
+            }
+        }, 150);
+    }
+</script>

@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Успешно — Ravshan Yodik Production{% endblock %}
+
+{% block extra_css %}
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+
+:root { --green: #2d8c2d; }
+
+/* ══ ФОНОВАЯ СТРАНИЦА ══ */
+.success-page {
+  min-height: calc(100vh - 64px);
+  background: #f0f0eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* ══ КАРТОЧКА ══ */
+.success-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 40px 40px;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* Метка сверху */
+.success-label {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  font-size: 13px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.success-card-inner {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Иконка */
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.success-icon svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Текст */
+.success-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Кнопка OK */
+.success-btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 56px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 4px;
+}
+.success-btn:hover {
+  background: #1a6b1a;
+  transform: translateY(-2px);
+}
+.success-btn:active {
+  transform: translateY(0);
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 460px) {
+  .success-card {
+    padding: 36px 24px 32px;
+    gap: 16px;
+    border-radius: 14px;
+  }
+  .success-icon {
+    width: 68px;
+    height: 68px;
+  }
+  .success-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+  .success-title {
+    font-size: 18px;
+  }
+  .success-btn {
+    padding: 12px 48px;
+    font-size: 14px;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-body">
+  <div class="success-page">
+
+    <div class="success-card-inner">
+
+      <div class="success-card">
+
+        <!-- Иконка галочки -->
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+
+        <!-- Текст -->
+        <p class="success-title">
+          Спасибо<br>мы с вами свяжемся
+        </p>
+
+        <!-- Кнопка -->
+        <a href="{% url 'main:home' %}" class="success-btn">OK</a>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}
