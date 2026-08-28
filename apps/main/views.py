@@ -1,7 +1,7 @@
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from .forms import ContactForm, ContactFuterForm
-from .models import Workers, Comments, ActivitySection, ActivityStat, TelegramLink, NavbarFotoSlides
+from .models import Workers, Comments, ActivitySection, ActivityStat, TelegramLink, NavbarFotoSlides, OurPartners, ContactsPagePhoto
 from apps.shop.models import Product
 
 # Create your views here.
@@ -9,6 +9,7 @@ from apps.shop.models import Product
 
 def show_home_page(request):
     products = Product.objects.all()[:6]
+    partners = OurPartners.objects.all()
     comments = Comments.objects.all()[:3]
     telegram_link = TelegramLink.objects.first()
     form = ContactFuterForm()
@@ -29,6 +30,7 @@ def show_home_page(request):
         'form': form,
         'telegram_link': telegram_link,
         'home_slides': home_slides,
+        'partners': partners
     }
     return render(request, 'index.html', context)
 
@@ -85,6 +87,8 @@ def show_success_page(request):
 
 
 def show_contacts_page(request):
+    contacts_photo = ContactsPagePhoto.objects.last()
+
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
@@ -95,6 +99,7 @@ def show_contacts_page(request):
         form = ContactForm()
 
     context = {
+        'contacts_photo': contacts_photo,
         'form':form
     }
 

@@ -281,13 +281,6 @@
       margin-top: 10px;
     }
 
-    .result-block {
-      font-size: 32px;
-      font-weight: 800;
-      margin: 30px 0;
-      color: #333;
-    }
-
     .btn-calculate {
       background: #109d31;
       color: white;
@@ -296,6 +289,7 @@
       font-weight: 700;
       border-radius: 4px;
       cursor: pointer;
+      margin-top: 20px;
     }
 
 
@@ -414,11 +408,6 @@
          margin-top: 5px;
       }
 
-      .result-block {
-        font-size: 24px;     /* Уменьшаем размер итоговой суммы */
-        margin: 20px 0;
-      }
-
       .btn-calculate {
         width: 100%;         /* Кнопка на всю ширину экрана */
         padding: 12px 20px;
@@ -469,7 +458,7 @@
                 {% endif %}
 
                 <hr class="divider">
-                <button class="btn-order" data-id="{{ product.id }}" data-price="{{ product.price_per_kg }}">Заказать</button>
+                <button class="btn-order" data-id="{{ product.id }}">Заказать</button>
             </div>
 
             <!-- Right: images -->
@@ -554,107 +543,63 @@
     <div class="modal-content">
         <span class="close-modal" onclick="closeModal()">&times;</span>
 
-        <h2 class="modal-title">РАССЧИТАТЬ ПРОЕКТ</h2>
-        <p class="modal-subtitle">ВПИШИТЕ ДАННЫЕ, ЧТОБ РАССЧИТАТЬ СТОИМОСТЬ ДИЗАЙН ПРОЕКТА ВАШЕГО ПОМЕЩЕНИЯ В
-            ТАШКЕНТЕ</p>
+        <h2 class="modal-title">ОФОРМИТЬ ЗАЯВКУ</h2>
+        <p class="modal-subtitle">ВПИШИТЕ ДАННЫЕ ВАШЕГО ПРОЕКТА, ЧТОБЫ МЫ СМОГЛИ ПОДГОТОВИТЬ ПРЕДЛОЖЕНИЕ</p>
 
         <form id="calcForm" class="modal-form">
-    <div class="row">
-        <div class="col-6 mb-3">
-            <label>Высота (см)</label>
-            <input type="text" name="height" placeholder="Высота" class="modal-input">
-        </div>
-        <div class="col-6 mb-3">
-            <label>Длина (см)</label>
-            <input type="text" name="length" placeholder="Длина" class="modal-input">
-        </div>
-        <div class="col-6 mb-3">
-            <label>Ширина (см)</label>
-            <input type="text" name="weight" placeholder="Ширина" class="modal-input">
-        </div>
-        <div class="col-6 mb-3">
-            <label>Кол-во слоёв</label>
-            <input type="text" name="layers" placeholder="Кол-во слоёв" class="modal-input">
-        </div>
-        <div class="col-6 mb-3">
-            <label>Сложность (1-5)</label>
-            <input type="text" name="difficulty" placeholder="Сложность (1-5)" class="modal-input">
-        </div>
-        <div class="col-6 mb-3">
-            <label>С печатью, или без</label>
-            <input type="text" name="stamp" placeholder="С печатью, или без" class="modal-input">
-        </div>
-    </div>
 
-    <div class="result-block">
-        СУМ : <span id="calcResult">0</span>
-    </div>
+            <!-- ШАГ 1: ПАРАМЕТРЫ ПРОЕКТА -->
+            <div id="params-block">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <label>Высота (см)</label>
+                        <input type="text" name="height" placeholder="Высота" class="modal-input">
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label>Длина (см)</label>
+                        <input type="text" name="length" placeholder="Длина" class="modal-input">
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label>Ширина (см)</label>
+                        <input type="text" name="weight" placeholder="Ширина" class="modal-input">
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label>Кол-во слоёв</label>
+                        <input type="text" name="layers" placeholder="Кол-во слоёв" class="modal-input">
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label>Сложность (1-5)</label>
+                        <input type="text" name="difficulty" placeholder="Сложность (1-5)" class="modal-input">
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label>С печатью, или без</label>
+                        <input type="text" name="stamp" placeholder="С печатью, или без" class="modal-input">
+                    </div>
+                </div>
 
-    <!-- БЛОК ПОДТВЕРЖДЕНИЯ (скрыт по умолчанию) -->
-    <div id="lead-block" style="display: none;">
-        <div class="col-12 text-start mb-4">
-            <label style="color: #3a8a3a;">Ваш номер телефона *</label>
-            <input type="text" id="phoneInput" name="phone" placeholder="+998 90 123 45 67" class="modal-input">
-        </div>
-        <button type="button" class="btn-calculate" onclick="submitOrder()">Отправить заявку</button>
-    </div>
+                <button type="button" id="nextBtn" class="btn-calculate" onclick="showLeadBlock()">Продолжить</button>
+            </div>
 
-    <!-- КНОПКА РАСЧЕТА (исчезнет после нажатия) -->
-    <button type="button" id="calcBtn" class="btn-calculate" onclick="calculatePrice()">Рассчитать</button>
-</form>
+            <!-- ШАГ 2: КОНТАКТНЫЕ ДАННЫЕ (скрыт по умолчанию) -->
+            <div id="lead-block" style="display: none;">
+                <div class="col-12 text-start mb-3">
+                    <label style="color: #3a8a3a;">Ваше имя *</label>
+                    <input type="text" id="nameInput" name="name" placeholder="Введите ваше имя" class="modal-input">
+                </div>
+                <div class="col-12 text-start mb-4">
+                    <label style="color: #3a8a3a;">Ваш номер телефона *</label>
+                    <input type="text" id="phoneInput" name="phone" placeholder="+998 90 123 45 67" class="modal-input">
+                </div>
+                <button type="button" class="btn-calculate" onclick="submitOrder()">Отправить заявку</button>
+            </div>
+        </form>
     </div>
 </div>
 
 
 <!-- ══ ФОРМА ══ -->
-<section class="sec contact-sec" id="contact">
-  <div class="sec-inner">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <h2 class="contact-left-title">Свяжитесь с нашим специалистом</h2>
-        <p class="contact-left-text">Заинтересованы в сотрудничестве или остались вопросы? Заполните форму обратной связи и наши менеджеры обязательно свяжутся с вами.</p>
-        <div class="contact-badges">
-          <div class="contact-badge">
-            <div class="contact-badge-icon">🌿</div>
-            <div class="contact-badge-text">Бережём вашу<br>конфиденциальность</div>
-          </div>
-          <div class="contact-badge">
-            <div class="contact-badge-icon">⏱</div>
-            <div class="contact-badge-text">Отвечаем в течение<br>15 минут в рабочее время</div>
-          </div>
-        </div>
-        <a href="tel:+998933911171" class="contact-phone-big">+998 (93) 391-11-71</a>
-      </div>
-      <form method="POST" action="">
-        {% csrf_token %}
-        <div class="contact-card">
-          <div>
-            <label class="contact-card-label">Контактное лицо</label>
-            <input type="text" name="name" placeholder="Ф.И.О." required>
-          </div>
-          <div class="contact-card-row">
-            <div>
-              <label class="contact-card-label">Телефон</label>
-              <input type="tel" name="phone" placeholder="+998 (00) 000-00-00" required>
-            </div>
-          </div>
-          <div>
-            <label class="contact-card-label">Комментарий</label>
-            <textarea name="message" placeholder="Напишите суть вашего вопроса"></textarea>
-          </div>
-          <label class="contact-card-check">
-            <input type="checkbox" id="agreeCheck"
-                   onchange="document.getElementById('submitBtn').disabled = !this.checked;">
-            Нажимая кнопку я соглашаюсь с политикой конфиденциальности
-          </label>
-          <button type="submit" class="contact-card-submit" id="submitBtn" disabled>
-            Связаться с нами
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-</section>
+{% include 'components/_contact_form.html' %}
+
 {% endblock content %}
 
 
@@ -732,66 +677,72 @@
         if (event.target == modal) { closeModal(); }
     }
 
-    // 3. Логика расчета (простая формула для примера)
-    function calculatePrice() {
-    const btnOrder = document.querySelector(".btn-order");
-    const pricePerKg = parseFloat(btnOrder.getAttribute("data-price")) || 0;
-    const form = document.getElementById('calcForm');
+    // 3. Переход к шагу с контактными данными (без расчета стоимости)
+    function showLeadBlock() {
+        const form = document.getElementById('calcForm');
+        const h = form.elements['height'].value;
+        const l = form.elements['length'].value;
+        const w = form.elements['weight'].value;
 
-    const h = parseFloat(form.elements['height'].value) || 0;
-    const l = parseFloat(form.elements['length'].value) || 0;
-    const w = parseFloat(form.elements['weight'].value) || 0;
-    const layers = parseFloat(form.elements['layers'].value) || 1;
-    const diff = parseFloat(form.elements['difficulty'].value) || 1;
-
-    // Считаем вес: если есть H и L — фанера, если нет — берем W как вес
-    let finalWeight = (h > 0 && l > 0) ? (h * l / 10000) * 6.5 : w;
-    let multiplier = diff > 1 ? (1 + (diff - 1) * 0.1) : 1;
-    let total = Math.round(finalWeight * pricePerKg * layers * multiplier);
-
-    if (total > 0) {
-        // Показываем сумму
-        document.getElementById('calcResult').innerText = total.toLocaleString('ru-RU');
-        // Прячем кнопку расчета, показываем поле телефона и кнопку отправки
-        document.getElementById('calcBtn').style.display = 'none';
-        document.getElementById('lead-block').style.display = 'block';
-    } else {
-        alert("Введите данные для расчета (Высота/Длина или Вес)");
-    }
-}
-
-// 2. Функция только для отправки в базу
-function submitOrder() {
-    const phone = document.getElementById('phoneInput').value;
-    const totalPrice = document.getElementById('calcResult').innerText;
-
-    if (!phone || phone.length < 7) {
-        alert("Пожалуйста, укажите номер телефона");
-        return;
-    }
-
-    const form = document.getElementById('calcForm');
-    const formData = new FormData(form);
-    const productId = document.querySelector(".btn-order").getAttribute("data-id");
-    formData.append('product_id', productId);
-    formData.append('total_price', totalPrice);
-    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
-
-    fetch("{% url 'shop:create_order' %}", {
-        method: "POST",
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            document.querySelector('.modal-content').innerHTML = `
-                <span class="close-modal" onclick="closeModal()">&times;</span>
-                <h2 class="modal-title" style="color: #3a8a3a; margin-top:30px;">ЗАЯВКА ОТПРАВЛЕНА</h2>
-                <p class="modal-subtitle">Мы свяжемся с вами в течение 15 минут.</p>
-                <button class="btn-calculate" onclick="closeModal()">Закрыть</button>
-            `;
+        if (!h && !l && !w) {
+            alert("Введите данные проекта (Высота/Длина или Ширина)");
+            return;
         }
-    });
-}
+
+        document.getElementById('params-block').style.display = 'none';
+        document.getElementById('lead-block').style.display = 'block';
+    }
+
+    // 4. Отправка заявки в базу
+    function submitOrder() {
+        const name = document.getElementById('nameInput').value.trim();
+        const phone = document.getElementById('phoneInput').value.trim();
+
+        if (!name || name.length < 2) {
+            alert("Пожалуйста, укажите ваше имя");
+            return;
+        }
+        if (!phone || phone.length < 7) {
+            alert("Пожалуйста, укажите номер телефона");
+            return;
+        }
+
+        const form = document.getElementById('calcForm');
+        const h = form.elements['height'].value;
+        const l = form.elements['length'].value;
+        const w = form.elements['weight'].value;
+        const layers = form.elements['layers'].value;
+        const diff = form.elements['difficulty'].value;
+        const stamp = form.elements['stamp'].value;
+
+        const parameters =
+            `Высота: ${h || '-'}, Длина: ${l || '-'}, Ширина: ${w || '-'}, ` +
+            `Кол-во слоёв: ${layers || '-'}, Сложность: ${diff || '-'}, С печатью: ${stamp || '-'}`;
+
+        const productId = document.querySelector(".btn-order").getAttribute("data-id");
+
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('phone', phone);
+        formData.append('parameters', parameters);
+        formData.append('product_id', productId);
+        formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+        fetch("{% url 'shop:create_order' %}", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.querySelector('.modal-content').innerHTML = `
+                    <span class="close-modal" onclick="closeModal()">&times;</span>
+                    <h2 class="modal-title" style="color: #3a8a3a; margin-top:30px;">ЗАЯВКА ОТПРАВЛЕНА</h2>
+                    <p class="modal-subtitle">Мы свяжемся с вами в течение 15 минут.</p>
+                    <button class="btn-calculate" onclick="closeModal()">Закрыть</button>
+                `;
+            }
+        });
+    }
 </script>
 {% endblock extra_js %}

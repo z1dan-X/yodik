@@ -4,6 +4,7 @@ from django.http import JsonResponse
 from apps.shop.models import Category, Product, Order
 from apps.main.forms import ContactFuterForm
 
+
 # Create your views here.
 
 def show_categories_page(request, slug=None):
@@ -12,7 +13,7 @@ def show_categories_page(request, slug=None):
         category = Category.objects.get(slug=slug)
         products = Product.objects.filter(category=category)
     else:
-        category = None
+        category = "Все"
         products = Product.objects.all()
 
     form = ContactFuterForm()
@@ -46,7 +47,7 @@ def show_product_detail_page(request, slug):
             form.save()
             return redirect('main:home')
     else:
-            form = ContactFuterForm()
+        form = ContactFuterForm()
 
     context = {
         'product': product,
@@ -79,12 +80,12 @@ def create_order_ajax(request):
                 return JsonResponse({'success': False, 'error': 'Введите телефон'})
 
             # Создаем объект, но НЕ вызываем .save() сразу
-            order = Order(
-                product_id=int(p_id) if p_id else None,
-                phone_number=phone,
-                total_price=float(clean_price) if clean_price else 0,
-                parameters=params_text,
-                status='new'
+            name = request.POST.get('name', '')
+            order = Order.objects.create(
+                product_id=request.POST.get('product_id'),
+                name=name,
+                phone_number=request.POST.get('phone'),
+                parameters=request.POST.get('parameters', ''),
             )
 
             # Используем базовый метод сохранения, чтобы проскочить мимо

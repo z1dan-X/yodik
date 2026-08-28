@@ -54,13 +54,10 @@ class Order(BaseTimedModel):
     )
 
     product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True, verbose_name='Товар')
+    name = models.CharField(max_length=100, blank=True, default='', verbose_name='Имя клиента')
     phone_number = models.CharField(max_length=20, verbose_name='Телефон клиента')
-
-    # Сюда будем сохранять все размеры текстом (например: "Высота: 100, Длина: 100, Слои: 1")
     parameters = models.TextField(verbose_name='Параметры расчета', blank=True)
-
     total_price = models.DecimalField(max_digits=12, decimal_places=2, default=0, verbose_name='Итоговая сумма')
-
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', verbose_name='Статус')
 
     class Meta:

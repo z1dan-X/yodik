@@ -669,54 +669,7 @@ html, body {
 </section>
 
 <!-- ══ 6. ФОРМА ══ -->
-<section class="sec contact-sec" id="contact">
-    <div class="sec-inner">
-        <div class="contact-grid">
-            <div class="contact-left">
-                <h2 class="contact-left-title">Свяжитесь с нашим специалистом</h2>
-                <p class="contact-left-text">Заинтересованы в сотрудничестве или остались вопросы? Заполните форму обратной связи и наши менеджеры обязательно свяжутся с вами.</p>
-                <div class="contact-badges">
-                    <div class="contact-badge">
-                        <div class="contact-badge-icon">🌿</div>
-                        <div class="contact-badge-text">Бережём вашу<br>конфиденциальность</div>
-                    </div>
-                    <div class="contact-badge">
-                        <div class="contact-badge-icon">⏱</div>
-                        <div class="contact-badge-text">Отвечаем в течение<br>15 минут в рабочее время</div>
-                    </div>
-                </div>
-                <a href="tel:+998933911171" class="contact-phone-big">+998 (93) 391-11-71</a>
-            </div>
-            <form method="POST" action="">
-                {% csrf_token %}
-                <div class="contact-card">
-                    <div>
-                        <label class="contact-card-label">Контактное лицо</label>
-                        <input type="text" name="name" placeholder="Ф.И.О." required>
-                    </div>
-                    <div class="contact-card-row">
-                        <div>
-                            <label class="contact-card-label">Телефон</label>
-                            <input type="tel" name="phone" placeholder="+998 (00) 000-00-00" required>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="contact-card-label">Комментарий</label>
-                        <textarea name="message" placeholder="Напишите суть вашего вопроса"></textarea>
-                    </div>
-                    <label class="contact-card-check">
-                        <input type="checkbox" id="agreeCheck"
-                               onchange="document.getElementById('submitBtn').disabled = !this.checked;">
-                        Нажимая кнопку я соглашаюсь с политикой конфиденциальности
-                    </label>
-                    <button type="submit" class="contact-card-submit" id="submitBtn" disabled>
-                        Связаться с нами
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</section>
+{% include 'components/_contact_form.html' %}
 
 {% endblock %}
 

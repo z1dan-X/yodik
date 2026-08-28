@@ -288,13 +288,14 @@
 <nav class="main-navbar">
     <div class="navbar-inner">
 
-        <a href="{% url 'main:home' %}" class="nav-logo">
+        <div class="nav-logo">
             <img src="{% static 'icons/logo.png' %}" alt="Ravshan Yodik">
-        </a>
+        </div>
 
         <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'main:home' %}">Главное</a></li>
             <li><a href="{% url 'shop:catalog' %}">Каталог</a></li>
-            <li><a href="{% url 'main:services' %}">Услуги</a></li>
+<!--            <li><a href="{% url 'main:services' %}">Услуги</a></li>-->
             <li><a href="{% url 'blog:blog' %}">Блог</a></li>
             <li><a href="{% url 'news:news' %}">Новости</a></li>
             <li><a href="{% url 'main:contacts' %}">Контакты</a></li>
@@ -325,8 +326,9 @@
 
 <div class="mobile-drawer" id="mobileDrawer">
     <ul id="drawerLinks">
+        <li><a href="{% url 'main:home' %}">Главное</a></li>
         <li><a href="{% url 'shop:catalog' %}">Каталог</a></li>
-        <li><a href="{% url 'main:services' %}">Услуги</a></li>
+<!--        <li><a href="{% url 'main:services' %}">Услуги</a></li>-->
         <li><a href="{% url 'blog:blog' %}">Блог</a></li>
         <li><a href="{% url 'news:news' %}">Новости</a></li>
         <li><a href="{% url 'main:contacts' %}">Контакты</a></li>

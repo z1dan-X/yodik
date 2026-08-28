@@ -23,10 +23,10 @@ admin.site.site_header = " "
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('apps.main.urls')),
+    path('', include('apps.shop.urls')),
+    path('main/', include('apps.main.urls')),
     path('users/', include('apps.users.urls')),
     path('blog/', include('apps.blog.urls')),
-    path('shop/', include('apps.shop.urls')),
     path('news/', include('apps.news.urls')),
 ]
 

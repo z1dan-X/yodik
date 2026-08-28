@@ -32,7 +32,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'colored_status', 'phone_number', 'product', 'pretty_parameters', 'total_price', 'created_at')
+    list_display = ('id', 'name', 'colored_status', 'phone_number', 'product', 'pretty_parameters', 'total_price', 'created_at')
     list_filter = ('status',)
     readonly_fields = ('created_at',)
 

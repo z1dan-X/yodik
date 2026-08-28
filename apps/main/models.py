@@ -58,7 +58,7 @@ class Workers(BaseTimedModel):
 
 
 class Comments(BaseTimedModel):
-    mark = models.IntegerField(max_length=1, verbose_name='Оценка 0-5')
+    mark = models.IntegerField(verbose_name='Оценка 0-5')
     username = models.CharField(max_length=50, verbose_name='Пользователь')
     comment = models.TextField(verbose_name='Комментарий')
 
@@ -121,3 +121,23 @@ class NavbarFotoSlides(BaseTimedModel):
 
     def __str__(self):
         return f'{self.title}: {self.subtitle}'
+
+
+class OurPartners(BaseTimedModel):
+    title = models.CharField(max_length=50, verbose_name='Название партнера')
+    logo = models.ImageField(upload_to='partner_logo/', verbose_name='Логотип партнера')
+
+    class Meta:
+        verbose_name = 'Партнер'
+        verbose_name_plural = 'Партнеры'
+
+    def __str__(self):
+        return f'{self.title}'
+
+
+class ContactsPagePhoto(BaseTimedModel):
+    image = models.ImageField(upload_to='contacts_photo/', verbose_name='Фото офиса на странице контактов')
+
+    class Meta:
+        verbose_name = 'Фото для контактов'
+        verbose_name_plural = 'Фото для контактов'
